@@ -1,0 +1,150 @@
+Git commands
+-------------------------------------------------------------------------------
+# To know the updates in our local repo
+git status
+
+# To conver LF to CRLF in windows
+git config --global core.autocrlf true
+
+# To create and switch to new branch in local
+git checkout -b <br_name>  # To create and swtich
+git checkout <branch> # To switch existing
+$ git branch <new-branch> <base-branch> # To branch from base branch
+
+# To see the branches 
+git branch
+
+# To add the files
+git add <file>
+git add -A  # To add all files
+git add --a # To add all the files
+
+# To commit the changes
+git commit -m "Description" 
+
+# To create a new remote branch/ push to existing remote branch
+git push -u origin <name_of_your_new_branch>
+
+# To push changes from local branch to remote branch
+git push origin local_branch:remote_branch
+
+# To get remote repos urls/ to verify git remote repo
+git remote -v
+
+# To create new remote repo
+$ git remote add origin https://test@github.com/test/example.git
+
+# to set remote url
+git remote set-url origin https://malemkrishna@github.com/rodekruis/510-data-catalog.git
+
+# To get logs
+git log
+
+# To change history of the file
+gitk <filename>
+
+# To delete the git branch in local
+git branch -d [name_of_your_new_branch]
+git branch -D [name_of_your_new_branch]  # To force delete
+
+git clean -xfd                                                                                           
+git submodule foreach --recursive git clean -xfd
+git reset --hard
+git submodule foreach --recursive git reset --hard
+
+# To update All the dependencies
+git submodule update --init --recursive
+
+#To pull the code
+git pull orign develop
+
+# git add <file>
+
+
+# To get the changes in git repo
+git fetch --dry-run
+
+
+#To overwrite local changes
+git checkout -- <file>
+
+#To save local changes so you can re-use them later:
+git stash
+
+#To discard local changes to all files permanent
+git reset --hard
+
+# to show the changes uncommitted
+git diff branch1 branch2
+
+# to remove the changes
+git stash	
+git stash drop
+
+
+# To merge branch to master
+we need to switch to master first and then
+git merge branch1
+
+# Git stash commands
+git stash : it stores all the uncommitted changes
+git statsh list : shows all the stash list
+git stash apply : apply the top stash
+git stash apply n
+git stash drop
+git stash clear
+git stash pop
+
+will create 'origin' if it doesn't exist:
+git remote add origin [repo-url]
+
+you can use the set-url subcommand to edit an existing remote:
+git remote set-url origin [repo-url]
+
+# To undo the added files
+git reset <file_name>
+git reset
+
+To discard changes in files
+git checkout --<filename>
+git chckout -- . # undo all the files
+
+To undo commited changes
+git revert <commit_id>
+git revert -n <commit_id>
+
+To jump to past commit and clear the changes after it
+git reset --hard <commit_id>
+
+# To see the difference in the file
+git diff <filename>
+
+to initialize the local directory as a Git repository
+git init -b main
+
+To set the remote url
+git remote set-url origin https://github.com/krishcg/go-studentapp_2.0.git
+
+#To discard the changes in working directory
+git restore <file_name>
+
+# To clone the specific branch from the Git
+git clone -b <branchname> <remote-repo-url>
+
+git clone -b vpnaas-dal12ms-unified_a1k-a9k https://github.ibm.com/power-azure/power-nc.git
+
+
+#To show the head of the git commit
+git show
+
+#To know the difference between last commit
+git diff HEAD~1 (number can be anything)
+
+# If you pull using rebase your local changes will be reapplied on the top of the remote changes
+git pull --rebase
+
+# If you pull using merge, you loca commit points to latest local changes and latest remote changes.
+git pull --merge
+
+
+

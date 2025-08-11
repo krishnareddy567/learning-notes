@@ -1,0 +1,22 @@
+# To get the version details in linux
+lsb_release -a
+	
+Linux commands
+
+To print all env vars
+printenv
+
+To set env var
+export var1= value
+
+To unset env var
+unset var_name
+
+# to find the file in a path
+find /usr -name postgres_fdw.control
+
+To remove the software
+sudo apt-get remove postgresql-client-9.1
+
+To add software
+sudo apt-get install postgresql-client-9.1

@@ -1,0 +1,430 @@
+Azure Notes:
+--------------------
+------------------------
+Azure Virtual Network:
+------------------------
+- Azure virtual networks and subnet enables Azure resources, such as VMs, web apps and databases to communicate each other.
+- Azure virtual networks provides following key capabilites.
+	- Isolation and segmentation
+	- Internet communications
+	- Communicate between Azure resources
+	- Communicate with on-premises resources
+	- Route network traffic
+	- Filter network traffic
+	- Connect virtual networks
+	
+- Azure virtual networking support public and private endponits to enable communicate b/w external and internal resources.
+
+-Isolation and Segmentation:
+-----------------------------
+ The IP address range of the virtual network is not internet routable.
+ for name resolution you can use the name resolution service that is built into azure. You can configure virtual network to either internal or external DNS Server.
+ 
+- virtual networks not only communicate VMs but other resources too. App service environment for power apps, AKS, Azure virtual machine scalesets.
+
+- Service endpoints can connect to other resource types sucha as Azure SQL database and storage accounts.
+
+Communicate with on premise resources
+-------------------------------------
+
+
+Network Security Group:
+-----------------------
+-Every VM in the Azure connects with atleast one NSG.
+
+- To get the NSG rule associated with nsg
+az network nsg rule list \
+  --resource-group [sandbox resource group name] \
+  --nsg-name my-vmNSG
+ 
+- The defauls NSG rules: default-allow-ssh
+- This rule allows inbound connectiosn over port 22(SSH)
+- The priority of this rule is 1000.
+- The rules with lower number will be processed before than higher number.
+
+az network nsg rule list  # to get the nsg rules list
+az network nsg rule create # To create the nsg rule
+
+
+Azure Virtual Private Network(VPN):
+------------------------------------
+VPN uses an encrypted tunnel within the another network 
+-VPNs are typically used to connect two or more trusted private networks to one another over an untrusted network(public network).
+- The traffic is encrypted while travelling over the untrusted network
+
+VPN Gateway:
+--------------
+-A VPN gateay is virtual network gateway.
+It enables following connectivity:
+- connect on-premise datacenters with virtual networks through site-to-site connection.
+- Connect individuals devices with Vnet through point-to-site connection.
+- Connect Vnet to other Vnet through network-to-network connection.
+
+- We can deploy the VPN gateway in each Vnet
+- When you deploy the VPN it specify the VPN type.
+	- Policy based
+	- Route based
+- The main difference between them is how the traffic is encrypted 
+- In both the types Azure follows pre-shared key as authentication method.
+
+User route based VPN Gateway. if you want below connections.
+- Connections between Vnets
+- point-to-site connections
+- Multi site connections.
+- Coexisting with Azure ExpressRoute gateway.
+
+Highly available scenarios:
+---------------------------
+Acitve/Standby: 
+Though you see one VPN instance in the portal. The standby VPN isntance is available to it. When there is any planned maintainance or unplanned disruptions, It automatically assumes the responsibility without user intervention.
+
+Active/Active: 
+- You can also deploy VPN Gateways in Active/active configuration.
+- In this config you assign a unique IP address to each instance.
+
+
+Azure DNS:
+------------------
+Azure DNS is a hosting service for DNS domains that provides name resolutions by using azure infrastructure.
+
+Benefits of Azure DNS:
+	- Reliability and performance
+	- Security
+	- Ease of Use
+	- Customizable virtual networks
+	- Alias records
+	
+
+Reliability and performance:
+	- DNS domains in Azure DNS are hosted on azure global network of DNS name servers, provides resiliency and high availability.
+	
+Secuirty:
+	- Azure DNS is based on ARM. Provides
+	- RBAC
+	- activity logs
+	- resource locking
+
+Ease of Use:
+- Azure DNS manage DNS records for azure resources and external resources as well.
+- Azure DNS is integrated in azure portal uses same credentials, billing , support contract.
+- The domains and records can be managed by Azure portal, CLI or commands
+
+Customizable virtual networks:
+- Azure DNS supports private DNS domains.
+- This feature allows you to use your own custom domain names in your private virtual network.
+
+
+You can't buy a domain name using Azure DNS.
+You can buy domain names using third party domain name registrar.
+
+--------------------------------
+Azure Storage Services:
+--------------------------------
+The type of storage account determines the storage services and redundancy.
+The rendundancy options:
+--------------------------
+Locally redundant storage (LRS)
+Geo-redundant storage (GRS)
+Read-access geo-redundant storage (RA-GRS)
+Zone-redundant storage (ZRS)
+Geo-zone-redundant storage (GZRS)
+Read-access geo-zone-redundant storage (RA-GZRS)
+
+- Azure Storatge account has unique namespace for your data in Azure.
+- Storage account name must be unique within the azure. No two storage account has same name.
+Blob storage : https://<storage-account-name>.blob.core.windows.net
+
+Azure storage always stores multiple copies of the data to prevent loss of data from the planned or unplanned events.
+Data in azure storage account is always replicated three times in the primary region.
+Azure offers two options:
+	1. Locally Redundant Storage
+	2. Zone Redundant Storage.
+	
+LRS -  The data is replicated within the data center of the primary region.
+	- Protects data from racks or servers failures.
+	- 11 nines durability
+ZRS - It allows to replicate the azure storage data across the zones with in a region synchronously.
+	- 12 nines durability
+
+Redundancy in the secondary region.
+	- GRS : Geo Redundant Storage 
+		- It's LRS in different region
+		- It replicates data three times in the primary region data center and replicates the data to secondary region using LRS
+		- Durability of 16 nines over a year
+	- GZRS : Geo Zone Redundnant region
+		- Replicates the data in primary region using ZRS
+		- replicates the data in the secondary region using LRS
+		- Durability of 16 nines over a year
+
+- It copies the data asynchronously. There would be time difference between data write operations from primary to secondary regions.
+
+Azure storage includes following data services:
+- Azure Blobs
+- Azure files
+- Azure Queues
+- Azure Disks
+
+Benefits of Azure Storage:
+	- Durability and high availability
+	- Secure
+	- Scalable
+	- Managed
+	- Accessible
+
+Blob Storage Tiers:
+	- Hot access tier: Accessed frequently, ex: images of website
+	- Cool access tier : Accessed infrequently, stored atleast for 30 days. ex: invoices of the user
+	- Archive access tier: rarely used data, stored for atleast 180 days.
+	
+Azure Files:
+It offers fully managed fies shares in the cloud that are accessible via Server Messagage Block (SMB) or NFS.
+SMB is accessible by windows, Linux, MacOS
+NFS is accessible by Linux, MacOS.
+
+Azure Files Benefits:
+- Shared access:
+- Fully managed
+- Scripting and tooling
+- Resiliency
+- Familiar programmability.
+
+Azure Queues:
+- It is a service storing large number of messages.
+- Each individual message can be upto 64 KB size. 
+- These will be processed asynchronously.
+- Azure Functions are used to trigger any program on  queues.
+
+Disk storage:
+- It is like a physical disk. But these are virtualized.
+- Offers greater resiliency and availability than a physical disk.
+
+-----------------------------------
+Azure data migration options:
+-----------------------------------
+Azure migrate:
+- Azure migrate is a service helps to migrate the data from on-premises to cloud.
+- Assessment and Migrate : In the azure Migrate hub, you can assess the on-premises infra and migrate to azure.
+Azure migrate hub includes following tools:
+	- Azure migrate: Discovery and assessment
+	- Azure migrate: Server migratation.
+	- Data migration assistant: It assess the SQL servers.
+	- Azure database migration service
+	- Web app migration assistant.
+	- Azure Data box: moves large amount of data from offline to azure.
+	
+Azure data box:
+- max usable storage capacity : 80 TB
+- It's a box which gets the data and shipped to azure back and uploaded to azure.
+
+AzCopy:
+- It is a command line utility that you can use to files or blobs from your storage account.
+- With AzCopy you can upload files, download files between storage accounts.
+- Synchronization is one-direction.
+
+Azure Storage Explorer
+Azure File Sync
+
+Azure secuirty Identity and Access:
+------------------------------------
+Azure Active Directory:
+It is a directory service that enables you to sign in and access both azure cloud applications and cloud applications you develop.
+-Azure AD is microsoft cloud based Identity and Access management service.
+- Microsoft detect the suspcious sign-in attempts with no extra cost.
+
+What does Azure AD do?
+--------------------
+Authentication
+Single Sign-on
+Application management
+Device Management
+
+- Azure AD Connect synchronizes the user identities between Azure AD and On-premises AD
+
+Authentication:
+-----------------
+Azure supports mulitple authentication methods like standard password, SSO, MFA, Passwordless.
+
+
+Azure External Identities:
+--------------------------
+B2B Collaberation.
+B2B direct connect
+Azure AD Business to customer(B2C)
+
+Azure Conditional Access:
+-------------------------
+Conditional access is a tool that Azure AD uses to allow access to resources based on identity signals.
+- It Empowers users to be produvtive.
+- protect the organization's assets
+
+It checks the location and the devices user logged in and assess the level of the risk based on that it grants the access, If the location is safe it may not ask MFA even.
+
+Azure Role Base Access Control:
+-------------------------------
+Azure enables you to control the roles using RBAC, instead of manually updating the access permissions manually to each individual
+
+Azure provides built-in roles to that describe common access rules for cloud resources.
+You can also defines your own roles.
+Each role has associated set of access permssions that relates to that role.
+
+Reader - Who can observe the data
+Owner - Who can control and have authority.
+
+Management Group - Collection of multiple subscriptions.
+Azure RBAC is hierarchial
+Azrue RBAC doesnt enforce the access permissions on data or application level.
+
+Zero Trust Security Model:
+----------------------------
+Its based on below principles.
+- Verify explicitly
+- Use least privilige access
+- Assume breach
+
+Zero trust: Protect the assets anywhere with central policy.
+
+
+Microsoft Defender for Cloud:
+------------------------------
+Defender for Cloud is monitoring tool for security posture management and threat protection.
+Monitors Cloud, hybrid, on-premises, Multi cloud environments.
+
+- Defender for cloud capabilities helps to secure the Non-Azure servers.
+- To extend the security to on-premises, deploy Azure arc and enable Defender for Cloud.
+- Defender for Cloud can also protect the resources on the other cloud too.
+
+Assess, Secure, Defend - Defender for Cloud fills these three vital needs.
+
+The factors can affect the cost in Azure:
+-------------------------------------------
+Azure shifts development and maintainace costs from CapEX to OpEX.
+OpEX can be impacted by:
+- Resource type
+- Consumption
+- Maintainance
+- Geography
+- Subscription type
+- Azure marketplace
+
+Compare Pricing and Total cost of Ownership Calculators:
+----------------------------------------------
+Pricing calculators:
+- Its the estimate only for the selected services.
+- You won't be charged for the services you select.
+
+TCO Calculator:
+- It is designed to help you compare the costs for running on-premises infra compared to an Azure Cloud infrastructure.
+- Azure subscription is not needed to use this TCO calculator.
+
+Cost Management:
+---------------------
+It provides ability to check azure resources costs, create alerts and create budgets,
+Cost analysis is subset of cost management, it shows the visuals of the Azure costs.
+Cost alerts:
+- Budget alerts
+- Credit alerts
+- Department spending quota alerts
+
+Tags:
+--------
+Tags are used to organize the resources for cost managenet, security, operations management.
+
+
+Azure Blueprints:
+-------------------
+Azure Blueprints standardize cloud subscription or environment deployments.
+It enables you to deploy new Test/Dev environment with security and compliance settings already configured.
+- Each component in the blueprint definition is known as artifact.
+- It is version-able
+
+Azure Policies:
+-----------------
+It enables you to create, assign, and modify the policies that control or audit your resources.
+
+- Azure policies also prevents the non-compliant resources from being created.
+- Azure policies are inherited.
+
+Azure policy intiative:
+- It is the way of grouping the related poilicies together.
+
+Resource Locks:
+----------------
+Resource lock prevents the accidental delete/update of the resources.
+- Can lock individual resource, rg, subscription.
+- Locking is inherited.
+- Two types of locks:
+	- Delete: Prevents from deleting, but can be read or modified.
+	- ReadOnly : Prevents delete and modification.
+	
+- Lock option is available in settings section of any resource.
+- Resource locks applies regardless of RBAC permissions.
+- Even the Owner also need to remove the lock to the changes to resource.
+
+Microsoft Service Trust portal:
+------------------------------
+It provides the access to various content, tools and  other resources about microsoft security , policy and compliance practices.
+
+Azure Portal:
+----------------
+It graphical interface to manages the Azure resources.
+It helps to create the dashboards
+
+Azure Cloud Shell supports, Azure power shell and Azure CLI(Uses bash)
+Azure Power shell uses Power shell commands
+Azure Cloud Instance uses bash commands
+
+Azure Arc:
+---------------
+Azure Arc helps to manage non-azure resources in Hybrid cloud, on-preimises and multi-cloud environment.
+- It manages the entire environment together by projecting your existing non-Azure resource into ARM.
+
+Azure Arc currently supports:
+-Servers
+-Kubernetes Clusters
+-Azure data services
+-SQL Server
+Virtual Machines.
+
+Azure Resource Manager(ARM):
+----------------------------
+ARM is deployment and management service for Azure.
+It enables create, update and delete the azure resources in your account.
+
+Azure Advisor:
+-----------------
+Azure Advisor evaluates your Azure resources and makes recommendations to help improve reliability, security, and performance, achieve operational excellence, and reduce costs
+
+Azure Service Health:
+---------------------
+Helps to manage the infrastructure by knowing the status of the Azure, Service health and Resource health.
+It consists:
+	- Azure Status
+	- Service Health
+	- Resource Health
+
+Azure log analytics:
+---------------------
+It is the tool in the azure portal where you'll write and run log queries on the data gathered by azure Monitor.
+- It supports simple and complex queries and data analysis.
+
+Applicaiton insights:
+----------------------
+It is azure monitor feature which monitors web applications.
+It can monitor the apps running on azure, on-premises and different cloud environment.
+It fetches the broad array of the information.
+- Request rates, response times and failure rates.
+- Page views and load performances.
+- User session counts etc.
+
+-------------------------------------
+Azure Practise questions
+-------------------------------------
+DDoS attack - Overwhelms and exhausts the applications resources.
+- Azure Firewall has threat intelligence option will automatically blocks the traffic to/from bad actors on the internet
+- Azure Service Health - lets you know about the any Azure-related service issues including region-wide downtime.
+- We can check the compliances of Azure in Trust center.
+- MFA for Admins only using Azure Previleged Identity Management.
+- Azure region in the middle east - UAE
+- Large amount of data infrequently access can be stored in Datawarehouse or Datalake
+- With Azure AD Identity protects, You can make sure the policies of enforcing the MFA for users.
+

@@ -1,0 +1,248 @@
+# docker hub credentials
+username : malem.krishna
+mail_id : malem.krishna@valuelabs.com
+password : Krish@567
+
+docker login -username malemkrishna
+pwd
+ccd6e263-4802-47a3-97c5-f17057c41912
+
+
+docker login
+
+docker run hello-world
+
+To check all containers
+docker ps -a
+
+To start containers
+docker-compose start
+docker start -a <cont>
+
+docker-compose restart ckan
+docker ps | grep ckan
+docker-compose logs -f ckan
+
+To build image
+docker-compose up -d --build
+
+For docker volumes
+docker volume ls | grep docker
+
+To see the containers
+docker container ps
+
+docker exec -t -i ckan /bin/bash
+
+To run docker container
+docker container run cont_name
+
+To stop the container
+$ docker container stop cab6e63c77b1
+docker-compose stop
+
+To restart all containers
+docker-compose restart
+
+To delete all continers and images
+docker rm -vf $(docker ps -a -q)
+
+To delete all images
+docker rmi -f $(docker images -a -q)
+
+docker inspect <image_name>
+
+To remove the container
+docker container rm cont-id
+
+To get all the volumes
+docker volume ps
+
+docker commit cont_id
+docker push 
+
+
+
+# Find the path to a named volume
+docker volume inspect docker_ckan_home | jq -c '.[] | .Mountpoint'
+# "/var/lib/docker/volumes/docker_ckan_config/_data"
+
+export VOL_CKAN_HOME=`docker volume inspect docker_ckan_home | jq -r -c '.[] | .Mountpoint'`
+echo $VOL_CKAN_HOME
+
+export VOL_CKAN_CONFIG=`docker volume inspect docker_ckan_config | jq -r -c '.[] | .Mountpoint'`
+echo $VOL_CKAN_CONFIG
+
+export VOL_CKAN_STORAGE=`docker volume inspect docker_ckan_storage | jq -r -c '.[] | .Mountpoint'`
+echo $VOL_CKAN_STORAGE
+
+Configure datastore database
+docker exec ckan /usr/local/bin/ckan-paster --plugin=ckan datastore set-permissions -c /etc/ckan/production.ini | docker exec -i db psql -U ckan
+sudo cmd
+docker exec ckan /usr/local/bin/ckan-paster --plugin=ckan datastore set-permissions -c /etc/ckan/production.ini | docker exec -i db psql -U ckan
+
+Working command
+----------------------------------------------------------
+docker exec ckan /usr/local/bin/ckan -c /etc/ckan/production.ini datastore set-permissions | docker exec -i db psql -U ckan
+
+docker exec -it ckan /usr/local/bin/ckan -c /etc/ckan/production.ini sysadmin add johndoe
+
+-----------------------------------------------------------------------
+Datastore API
+CKAN_SITE_URL/api/3/action/datastore_search?resource_id=_table_metadata
+
+-----------------------------------------------------------------------
+docker exec ckan paster datastore set-permissions SQL_SUPER_USER
+
+https://docs.ckan.org/en/2.9/maintaining/datastore.html
+
+/api/3/action/status_show
+
+shift+zz to save and close vi file
+
+To detach the container
+ctrl+ P,Q
+------------------------------------------
+To run docker containers
+$ docker run -d --name db ckan/postgresql
+$ docker run -d --name solr ckan/solr
+$ docker run -d -p 80:80 --link db:db --link solr:solr ckan/ckan
+
+--------------------------------------------------------------
+Abhinav shared
+https://docs.ckan.org/en/2.9/maintaining/datastore.html
+
+/api/3/action/status_show
+
+docker exec -t -i mycontainer /bin/bash
+
+shift+zz to save and close vi file
+
+To detach the container
+ctrl+ P,Q
+--------------------------------------------------------------
+Docker logs
+
+$ docker logs cab6e63c77b1
+
+Accessing the source from outside the container
+sudo vim $VOL_CKAN_CONFIG/production.ini
+To access it directly
+cd ~/VOL_CKAN_HOME/venv/src
+
+sudo vim $VOL_CKAN_HOME/venv/src/ckanext-datawagovautheme/ckanext/datawagovautheme/templates/package/search.html
+
+Clearn Restart of Docker instance
+docker-compose down
+docker rm -f $(docker ps -a -q)
+docker volume rm $(docker volume ls -q)
+docker-compose up -d
+--------------------------------------------
+docker-compose down
+docker-compose up -d --build
+
+# if that didn't work, try:
+docker rmi $(docker images -q -f dangling=true)
+docker-compose up -d --build
+
+# if that didn't work, try:
+docker rmi $(docker images -q -f dangling=true)
+docker volume prune
+docker-compose up -d --build
+------------------------------------------------
+docker-compose logs cont-name | pbcopy
+
+sudo rsync -Pavvr USER@SOURCE_CKAN:/path/to/files/ $VOL_CKAN_STORAGE
+
+Accessing docker container
+docker exec -it ckan /bin/bash -c "export TERM=xterm; exec bash"
+To activate venv
+source $CKAN_VENV/bin/activate && cd $CKAN_VENV/src/
+
+------------------------------------------------------------
+Docker Push
+------------------------------------------------------------
+docker tag local-image:tagname new-repo:tagname
+docker push new-repo:tagname
+
+docker push n100642/my-ckan-repo:tagname
+
+----------------------------------------------------------------------------
+Redcross project Related
+---------------------------------------------------------------------------
+docker start <cont_id>
+docker rm <id>
+
+# To run the ckan containers
+docker-compose -f docker-compose.yml up
+
+
+# To provide admin access to user
+docker ps
+docker exec -it <ckan containerid> bash
+docker exec -it ckan bash
+
+#ckan container path
+venv/src/ckan
+
+ckan sysadmin add <username>
+
+# to get admins list
+ckan sysadmin list 
+
+#ckan container path
+venc/src/ckan
+
+#to activate venv in ckan container
+source venv/bin/activate
+
+docker logs -f ckan
+docker logs -f <container>
+
+# To knwo the OS of the container
+docker run <container> cat etc/os-release
+
+# To get the docker images
+docker images
+
+
+# To login acr
+docker login ckan510.azurecr.io
+
+registry name : ckan510
+Username :ckan510
+pwd : 5ORNBVfRxn1E==a=q2gfw7a8OEKf0ad0
+---------------------------------------------------
+
+#Docker pull image:
+ckan:
+docker pull ckan510.azurecr.io/ckan:latest
+datapusher:
+docker pull ckan510.azurecr.io/datapusher:latest
+
+Volumes
+docker volume create --driver local --name=pgvolume
+
+remove all stopped containers
+docker container rm $(docker container ls -aq)
+
+Remove All Docker Containers
+docker container stop $(docker container ls -aq) && docker system prune -af --volumes
+
+# To list dangling images
+docker images -f dangling=true
+
+# To remove dangling images
+docker images prune
+
+# to list all volumes
+docker volume ls
+
+# to remove volume
+docker volume rm vol_id
+
+# to copy file from local system to docker container
+docker cp <src-path> <container>:<dest-path>
+
+# to copy file from container to local system
+docker cp <container>:<src-path> <local-dest-path>

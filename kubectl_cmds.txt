@@ -1,0 +1,54 @@
+Kubectl cmds
+-------------------------
+#To get the version of Kubernetes
+kubectl version -o json
+
+# To get the nodes
+kubectl get nodes
+
+kubectl get pod
+
+kubectl get services
+
+kubectl get deployment
+
+# to create pod
+kubectl create -h
+kubectl create deployment NAME --image=IMAGE [--dry-run] [options]
+
+kubectl get replicaset
+
+kubectl logs <pod name>
+
+# Gives cluster level logs
+kubectl get logs
+
+kubectl describe pod <podname>
+
+kubectl exec -it pod
+
+kubectl create deployment name image option1 option2 ...
+
+#To extecute the commands in config file
+kubectl apply -f config-file.yml
+
+#To check the api version k28 supports
+kubectl api-versions;
+
+# Auto scaling
+$ kubectl autoscale (-f FILENAME | TYPE NAME | TYPE/NAME) [--min = MINPODS] --
+max = MAXPODS [--cpu-percent = CPU] [flags]
+$ kubectl autoscale deployment foo --min = 2 --max = 10
+
+# To get the cluster info
+kubectl cluster-info
+
+# It dumps relevant infor regarding cluster for debugging 
+kubectl cluster-info dump
+
+# Modifies kubeconfig file
+kubectl config <SUBCOMMAD>
+kubectl config –-kubeconfig <String of File name>
+
+# To get the details of nodes
+kubectl get node <node_name>

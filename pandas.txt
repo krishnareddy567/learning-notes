@@ -1,0 +1,228 @@
+Pandas:
+--------------
+
+Series: It is one-dimensioned labelled array, It has best features of lists and dictionary, It maintains singled collections of ordered values. We can assign an identifier to each value, which need not to be unique.
+
+Create a series from List:
+import pandas as pd
+a = [1,2,3,4]
+a_series = pd.Series(a)
+
+
+Series Methods:
+---------------
+prices = pd.Series([1.66,2,55,3,76])
+prices.sum()
+prices.mean() # Average
+prices.product()
+
+Attributes of Objects:
+---------------------
+prices.size # gives the size of the object
+prices.values # gives the values of the object numpy.ndarray type
+prices.index # gives indices of the object pandas index type
+
+Parameters, Arguments:
+----------------------
+pd.Series(data = list1, index = list2, etc params)
+
+#To create the series from excel sheet.
+names = pd.read_csv(file_path, usecols=["Name"]).squeeze("columns")
+
+names = pd.read_csv(file_path, ,index_col="Name",usecols=["Name]).squeeze("columns")
+
+Head and Tail methods:
+----------------------
+prices.head() # Defalut head method gives top 5 values of the series
+prices.head(n) # gives top n values of the series
+
+prices.tail() # Gives last 5 values of the series
+prices.tail(n) # Gives last n values of the series
+
+
+Passing Series to Python built-in function
+------------------------------------------
+len(prices)
+list(prices)
+sorted(prices)
+
+In operator:
+-------------
+'substring' in prices.values
+
+
+Sorting the Series:
+--------------------
+prices.sort_values(ascending=True/False)
+prices.sort_values(ascending=False).head()
+These methods doesn't alter the original series.
+
+# To sort the series based on the index
+prices.sort_index(ascending=True/False)
+
+Extracting the values from the Sereis:
+------------------------------------
+
+prices.iloc[10] # Gets the rows by index value
+prices.iloc[[10,20,30]]
+prices.iloc[:100]
+prices.iloc[10:]
+prices.iloc[x:y]
+prices.loc["val1"]
+prices.loc[["val1","val2"]] # Gives the rows data based on the index value
+
+
+series.get() method:
+-------------------------
+.get("key1") # it's alternative to .loc method where it gives the default value when the key is not found in series.
+prices.get("key1", "Default_val")
+prices.get(["key1","key2"] "Default_val")
+
+Overwrite Series:
+----------------------
+pokemon.loc["key1"] = val1
+pokenmon.loc[["key1","key2"]] = ["val1","val2"] # To overwrite multiple values at a time.
+pokenmon.loc[[1,2]] = ["val1","val2"]
+
+View and copy methods:
+-------------------------
+View method only allows you to read the data of series or df,
+copy method copies the object from original object and doesen't alter the data in original object.
+Ex:
+pokemon_df = pd.read_csv("pokemon.csv", use_cols=["Name"])
+pokemon_series = pokemon_df.squeeze("columns").copy()
+
+Mathmatical methods on Series:
+-------------------------------
+google_data.count() # Count method counts the Non empty values only it excluds null data unlike size attribute.
+.product()
+.max()
+.min()
+.median()
+.mode()
+.mean()
+.std()
+.describe() # Give all the mathematical calculation results
+
+Broadcasting:
+--------------------
+Broadcasting describes applying a mathmatical operation to the entire array.
+Below operations apply the operation on the each value of the series.
+googledata.add(10)
+googledata.sub(10)
+googledata.mul(2)
+googledata.div(2)
+
+value_counts() method:
+----------------------------
+value_counts() method gives the frequency of the series values. How many time each unique value occurs in the series.
+pokemon.value_counts() # gives the series with values and frequency as columns
+
+apply() method:
+----------------------------
+It will take a method as argument and invoke that method on each value of the series.
+def func1(val):
+	return len(val)
+pokemon.apply(func1)
+
+map() method:
+-----------------------
+map() method will connect series value with other series or dictionary. It acts like JOIN in SQL
+powers = {
+"a" : 10,
+"b" : 20,
+"c" : 30
+}
+pokemon.map(powers) # It will map the pokemon series data with powers and gives the value mapped with.
+
+
+================================  DATAFRAMES ====================================
+dataframes are two dimensional objects
+df = pd.read_csv()
+df.shape # gives the no of columns and rows
+df.values
+df.dtypes
+df.head()
+df.tail()
+df.hasnans # available on Series
+df.columns
+df.axes
+df.info() # provides information of dataframe like Non-null values and memory of it.
+df.sum(axis="index") # gives the sum column wise
+df.sum(axis="columns") # gives the sum row wise / i.e for each row.
+
+Selecting the column of the dataframe:
+-------------------------------------
+The column of the dataframe can be selected in two ways 
+1. using dot notation df.col_name (If column has space or special chars It doesn't work)
+2. using square braces and quotes df["col_name"] # This is the preferred method to get the column of df
+
+Select multiple columns from the dataframe:
+-----------------------------------------
+To select the multiple columns of the dataframe
+df[['col1','col2','col3']]
+
+Adding new column to dataframe:
+--------------------------------------
+df['new_col'] = "strval"  or give any series
+df.insert(loc=3, column='Sport', value='Basketball')
+
+df['Double salary'] = df['Salary'].mul(2) or df['Salary']*2
+
+value_counts() method on Dataframe columsn:
+--------------------------------------------
+df['Team'].value_counts() # gives the frequency of the Teams in a serires output
+df['Team'].value_counts(normalize=True) # Gives the percentage of each value in the total count
+
+Dropping Rows with NaN values:
+----------------------------------
+df.dropna() # by defaul it drops the rows which has any column value as NaN, default how = 'any'
+df.dropna(how = 'all') # It drops the rows which has all the columns as NaN
+df.dropna(subset= ['col1','col2']) # It drops rows which any of the column has NaN data in subset of cols
+
+Fill in missing values using fillna() method:
+---------------------------------------------
+df['Salary'] gives the view of the dataframe always, If we do the changes to it, It will effect original df
+whereas df['Salary'].fillna(0) gives a copy of the series. So we need to reassign the series to original column
+
+df.fillna(0) # Fill all the NaN values with 0 in entire dataframe
+df['Salary'] = df['Salary'].fillna(0) # fill NaN values with 0 in Salary column
+
+astype() method to convert the datatype of a column:
+---------------------------------------------------
+before converting the column values into other datatype make sure you fill the Null values with valid default data
+df['Salary'].fillna(0)
+df['Salary] = df['Salary'].astype(int) # converts the float value to int value
+
+astype Method II:
+-----------------------
+- The category type is ideal for the columns with limited number of unique values
+- The nunique() method will return the series with unique values in each column
+df.nunique() #gives unique values columns wise
+df['col1'].nunique() gives the count of unique values in the column
+- With categories, pandas does not create seperate values in the memory for each cell, Rather the cells point to single copy of each unique value.
+- it reduces the memory consumption of the dataframe and it helps to process the data in faster manner.
+df['Position'] = df['Postion'].astype("category") # to convert the datatype as category
+
+ Sort dataframe with sort_values() method:
+ -----------------------------------------
+ df['Salary'].sort_values() or df.sort_values(by='Salary') # To sort the dataframe based on the Salary
+ df.sort_values(by='Salary', asceding=True/False, na_postion='start'/'last')
+ # na_position = 'start' will keep the NaN salary rows in the beginning of the dataframe, whereas 'last' value keeps the NaN salary rows in the last.
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,85 @@
+Q) What is HLD?
+- HLD is about designing and interacting with various infrastructure layers to serve an application at desired scale and efficiency.
+
+Q) What is the difference between Vertical Scaling and Horizontal Scaling?
+
+
+Q) What is Sharding? Explain it?
+
+
+Q) What are the types of Load balancing techniques?
+
+Q) What is the difference between Health and Heart Beat?
+
+Q) How do they check whether LBs are alive?
+
+Q) What is Weighted Round robin method?
+
+Q) What is Consistent Hashing?
+
+Q) What are the types of Caching?
+
+Q) How many ways to write into Cahce?
+
+Q) What are the Caching eviction policies  LRU, LFU?
+
+Q) What is Belady's Anomaly?
+
+
+Q) What is WAL in the NoSQL Database?
+ - Wrige Ahead Logging is a sequential log that records every write operation before it is applied to the database storage.
+ - It is usually on the Disk only.
+ - The mechanism ensures durability and crash recovery.
+ - On restart, The DB can replay the WAL to recover the lost data.
+ - Writes to the WAL are sequential(fast) and applies to the main storage asynchronously.
+ - WAL helps to maintain the durability even the consistency is relaxed in NoSQL dbs.
+ - It's common in Cassandra, MongoDB older versions.
+Q) What is compaction in NoSQL Database?
+
+
+Q) What is the approach to HLD interview question?
+	- Functional Requirements MVP(Minimum Viable Product)
+	- Non Functional requirements
+		- Consistency vs Availability
+		- Consistency vs Low latency
+	- Back of Envelope calculation/ Estimate the scaling
+	- Design the APIs
+	- High Level Design
+	- Deep Dive
+
+Q) Parameters of the Estimation of the scale/ Back of the envelope calculations.
+	- One Unicode character size : 4 Bytes
+	- 1 day means approx : 1,00,000 seconds
+	- 1 year means : 400 days approx
+	- 1 interger size : 8 Byes (long ints)
+	- 1 Character size : 8 Bytes(long ints)
+	- Typically we store the data for 5 years.
+Q) What is the Idempotency in API requests?
+	- It doesn't proceses same type of requests twice. So that there will not be any data duplicity.
+	- Using the idempotency key we can suppress the duplicate send requests to the server.
+	
+Q) What is the cold start problem, How do we eliminate it?
+
+
+Q) What is polling, long polling?
+
+Q) What are web sockets, how are they used in the chatting applications?
+
+Q) What are Messaging Queues?
+Asynchronous communication mechanism where messages(data, events) are placed in the queue by producers and later are processed by consumers.
+- Senders can push the data without waiting for the receivers to process the data. enabling the better scalability and fault-tolerance.
+
+Q) Find the difference between PubSub, Observer, Event Handler Pattern?
+
+Q) What are the benefits or Pub-Sub Architecture?
+- Decouplging:
+	- Scalability : Can scale producers and consumers independently.
+	Ex: In video processing producers are less in number whereas the more consumers are required.
+	- Fault Tolerance: 
+		- If Producer fails the consumers continues to process the events whereas the consumers fail the producers continues to push the events to the queue.
+- Load Levelling (Shock Absorb):
+	- Even the load of the messages are too high to the server, The queue accepts the load and sends the limited traffic to the servcer. it prevent's crashing the server.
+- Buffering & Reliability:
+	- It ensures the messages are persisted and not lost even the consumer fails.
+	
+

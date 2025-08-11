@@ -1,0 +1,168 @@
+EY 30/11
+------------------------------
+1) What are the magic methods in python.
+2) What is the abstract method.
+3) What is Multiple Inheritance
+4) What is Polimorphism
+5) What is MRO in Polimorphism?
+6) How is tuple different from List?
+7) I have a flat file with 2 million records, How can it be parsed it memory efficiently.
+8) How can retrieve the data2 value from val ="{'data1':'AI','data2':'ML'}"
+9) What does the LEFT JOIN do?
+10) How generators allocates memory efficiently?
+11) tup1 = ("1","2",[100,200,300,400]) , tup1.append(500) -> It allows to add the data to list.
+12) How the memory is cleaned up after the method execution?
+14) What are the key value arguments?
+15) How can you invoke garbage collector explicitly?
+16) What is multiple inheritance?
+17) What is deserialization?
+18) How do you flatten a 2d size list in a single line.
+
+
+GlobalLogic 30/11
+-------------------------
+1) why generators are so efficient?
+2) How the memory is managed in the python?
+3) What is the difference between multi-threading and multi-processing.
+4) Why is oops programming is preferred?
+5) Can you write a class method.
+6) Can you write a static method.
+7) How the parents class is called from the Child's class.
+8) Get the sum of two digts from the list.
+9) How memory leaking is managed in python?
+10) What is method over-riding?
+11) Can the the threads in different processes communicate each other?
+12) Are you aware of AsyncIO?
+
+
+
+First American Internation:
+----------------------------
+1) What is the difference between Iterators and generators?
+2) What are the disadvantages of Python?
+3) What are the some cool features of golang?
+4) Have you worked with Azure Queues, RabbitMQ  etc?
+5) What is the difference between multiprocessing, multi-threading?
+6) Have you encountered with any disadvantages with python?
+7) How multi-processing and multi-threading can be implemented in application
+8) What are the databases you have worked with.
+9) How is sync calls are made as async calls.
+
+
+HP Interview 5/12
+--------------------------
+1) What are the modules you have handled in your work?
+2) What are the implementations you are proud of?
+3) How the Networking code you have Implemented in your place.
+
+
+Infoblox Interview 13/12
+---------------------------
+1) Write a polindrome program and print the frequency of the each character.
+2) What is gorountine in golang?
+3) What is the difference between tuple and dictionary?
+4) How memory in python is managed?
+5) How garbage collector works in python?
+6) Command to get the pods inside kubernetes cluster.
+7) Command to get the services in kubernetes
+8) What is the namespace in kubernetes cluster?
+9) How the IP address is allocated to a new laptop from network?
+10) what is DNS?
+11) How the communication happends between threads in python.
+12) How the communication happens between threads in golang?
+13) How the variables are assigned in golang
+14) Can you write a class in python to insert the data in db
+15) How can you import the variable in package to other package.
+16) What is package?
+17) The variable name is differed with case sensitivity.
+18) What is dataframe, Can you create a dataframe in python
+19) What is numpy in python
+20) What is the diffference between HTTP an HTTPS
+21) How the messages happen in DHCP
+22) What is the difference between baremetal server and virtualization.
+23) How virtualization is different from  Cloud native solution
+24) What is DORA request in DHCP
+25) What is DNS server.
+
+HP 17/1
+----------------------
+1)Find the strings in a json object:
+2)Write code to reverse the linked list from middle
+3)Write code to find the imbalanced json paranthesis
+4)Write code to print the spiral pattern of the mxn matrix.
+
+
+UST Programming test 23/1
+------------------------
+1) Given input: 1a23bc456dEF 
+	output should be: 1a23cb456FEd
+
+2) Given input: My1stword i23s Mo56th54er Ind3i4a 
+	Output : Mystword1 is23 Mother5654 India34
+
+3) I have a billion of numbers stored in variable, what is the best datastructure to do searching of a number efficiently?
+
+
+ACL Digital:
+-----------------------------
+1) What is the difference between deployment and state-sets in kubernestes
+2) Why Kubernetes is used?
+3) How Node, Container, Pod are related to?
+4) How a service can be accessed from outside.
+5) What is the difference between the Containerization and virtualization.
+6) How the communication is done between Node, Container, POD.
+7) Can you write a decorator function in python?
+8) Write code to write text in a file and read the text from the file.
+9) what are file operations available to read the data from the file.
+10) Write a sorting algorithm to sort the list of elements.
+11) Write a program to transpose the Matrix elements.
+
+
+Interview Questions - CBA
+-----------------------
+What is the difference between multithreading and async io?
+Why don't we use multi-threading for all the programs?
+What is the difference between PUT and Patch?
+How do you write the CRUD operations in Django or Flask.
+What are the migrations in Django or Flask.
+What is the difference between Django and Kubentes?
+How to create a three containers in same network in Docker.
+How to fetch the logs of a old pod from kubernetes.
+Have you ever observed that the terminates automatically.
+What is the difference between SQL and NoSQL
+If you have millions of millions of data which db you use.
+
+
+Savient
+-----------
+1) What are the Rolling Deployments
+2) What is Auto scaling?
+3) What are the Kubernetes Probes?
+4) What is the Persistent Volument Claims?
+5) What are the activities you have performed in Azure cloud recently, what are the challenges you faced?
+6) Where do you deployment pipeline?
+7) Have you used Azure Monitor?
+8) What are you daily activities, roles and responsibilites.
+9) What is the difference between shallow copy and deep copy.
+10) What are the messaging queues you used?
+11) What are the lambda functions in python? why do we use them?
+12) What are the challenges you faced in your team recently?
+
+Savient 2nd Round
+-------------------
+1) Giving the scenario like I have python app in one node and redis in another node, How can I prevent the communication between them. Give me the two solutions.
+2) What are the serializers ? which serializers you have used? difference between normal and model based serializers.
+3) What is the deployment process you have followed.
+4) What are the Azure/AWS services you have followed.
+5) What is the deployment strategy you have followed.
+6) Do you have exprience in writing your Own Dockerfiles.
+7) What are the databased you worked with.
+8) How many SQL queries are run for the ORM to get the all objects.
+9) Can we use None as the key of the dictionary.
+10) What are the set operations?
+11) Explain about the MVT Framework of the Django
+12) What are the decoratoer
+13) Can you explain about all(), any() fucntions.
+14) What is the list comprehension, what are the uses of it.
+
+

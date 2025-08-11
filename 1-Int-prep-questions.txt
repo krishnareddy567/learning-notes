@@ -1,0 +1,1273 @@
+Index:
+----------------------------
+- Python Interview Questions
+- Pandas Interview Questions
+- Docker Interview Questions
+- Kubernetes Interview Questions
+- Django Interview Questions
+- Cloud Interview Questions
+	- Azure Interview Questions
+	- AWS Interview Questions
+- Database Interview Questions
+	- MongoDB Interview Questions
+- Microservices Interview Questions	
+- REST Architecture Questions
+- Angular Interview Questions
+- Behavioural Questions
+- Managerials Round Questions
+	
+------------------------------	
+Python Interview Questions:
+------------------------------
+
+How do we achieve polymorphism in python
+How multithreading works in python
+Python libraries you used in your project?
+
+Q) What is Python?
+Python is dynamically typed language.
+It's an interpreted language. It executes line by line and the type checking is done on the fly during the execution hence the dynamically typed language.
+
+Q) What is interpreted language?
+The code execution is done line by line and is done from the source code directly with out intermediate compilation step.
+Interpreter reads, analyze and executes your code directly.
+[ Your code] --> [Interpreter] --> [Execution]
+
+
+Q) What is PEP 8?
+Python Enhancement Proposal is an official design document providing the information to the Python community.
+It share the style guidelines for the Python code. The open source community need to follow the guidelines to contribute to python.
+	- snake_case : variables/functions
+	- PascalCase : classes ex : MyClass
+	- ALL_CAPS : Constants
+	- Line length : Limit line length to 79 chars
+	- Indentation : 4 spaces
+	- Avoid extra white spaces
+	- Import style (seperate and grouped):
+		- standard library
+		- Third party
+		- Local app
+		
+Q) What is difference between range() and xrange() in python?
+xrange is deprecated in Python 3.x, but range() behaves like xrange(), range() returns lazy iterable not list. 
+range and xrange generates sequence of the integers but range returns python list and xrange returns xrange() objects.
+Unlike range, xrange doesn't create a static list. It generates the list on the go. It uses yielding technique.
+Where there is memory constraint in the xrange can be used to utilize less memory. 
+- lazy-loaded : computes ore returns when it is needed.
+
+Q) What is pickling and unpickling?
+Serialization is used to store the object structure and recreate the object in a new location.
+Pickling:
+- Pickling is the name of the serialization process in Python.
+- Pickling is done to store the object or send to other location. 
+- Any python object can be converted into byte stream and stored in a file in the memory.
+- Pickling process is compact but the pickling object can be compressed further.
+- Serialization is portable across the versions.
+Code snippet:
+with open(path, 'wb') as file:
+	pickle.dump(obj, file)
+
+Advantages of Pickling:
+- To maintain the program state across the sessions
+- To transport the data over the Network.
+
+Ensure that parties uses the pickle have the encrypted connection
+If unencrypted the transmission verify the signature of the pickle.
+
+
+
+Unpickling:
+Inverse of the pickling, deserializing the byte stream dumped into the file and and loads the object into memory.
+The function used for above process : 
+with open('my_data.pkl', 'rb') as file:
+	data = pickle.load(file)
+print(data)
+
+
+Note: Python uses another serialization module marshall.
+
+Q) What is the difference between the .py and .pyc files?
+.py files contain the source code of the program and .pyc contains byte code of the program.
+we get byte code after compilation of the source code. .pyc files are not created for all the files it is created for the files imported.
+- Before interpreting 
+- .pyc helps to run the code in faster manner next time.
+
+
+Q) What are the generators, How it is effiecient in memory management?
+- Generators uses unique yield keyworkd. allows you to produce stream of values dynamically.
+- It enables programmers to efficient processing of large datasets and infinite sequences.
+- Rather than generating and storing all the values in the memory, Generators produces the values on-the-fly, significantly reduces the memory consumption.
+- The lazy evaluation approach enables the efficient handling of the vast amount of data without overburdening the system resources.
+
+Q) What is the difference between generators and iterators?
+- Iterator is any  object in python that implement iterator protocol, it means it must have:
+	- __iter__() : method returns iterator object itself
+	- __next__() : returns next item or raise StopIteration()
+
+- A generator is simplified way to create a iterator using function with keyword yield instead of manually implementing yield keyword.
+ - Generators are used in real world use cases like (log parsing, DB rows etc)
+
+Q) What is the difference between return and yield statements?
+- Return stops the execution of the code within the function and returns a value.
+- Yield suspends the execution and sends the value and retains the internal state of the method and continues.
+
+Q) what is an Iterator in python?
+Iterator allows you traverse through the collection of elements and return one element at a time.
+An iterator can be created from iterable using iter() method.
+
+Q) What is deserialization in python?
+It is the process to reconstructing the object from the byte stream.
+
+Pickling - Object to byte-stream.
+Unpickling - Byte stream to object
+
+
+Q) Why tuples are faster than Lists?
+- tuples are stored in single block of memory . Tuples are immutable so, It doesn't need extra space to store the data.
+- Lists are stored in two block of memory, One stores the Python object information. other is variable sized block for data.
+	- For list to avoid re-allocating the memory everytime we add something, Python over-allocates the memory. i.e some extra space is allocated.
+	
+Q) What are the differences between Lists and Sets?
+- List is ordered collection of items, where as sets are unordered.
+- Elements in the list can be accessed by using index, where as in sets elements can't be accessed by index.
+- Sets cannot have the mutable objects as elements.
+- Sets can store the distinct elements only unlike lists.
+- Sets are faster than the lists.
+
+Q) What is the difference between the arguments and parameters?
+- Parameter is the variable that is listed inside the paranthesis of the function definition.
+- Argument is the value that is sent to the function when it is called.
+
+Q) What is __init__ in python?
+It is the constructor of the class. It allows you to set up the properties and executes the set up code needed for the project.
+- Each packages consists the modules, there is __init__.py file in the each package that labels the folder and says python that it has the code to import. 
+- __init__.py makes the folder as real python package.
+
+
+Q) What is decorator in python?
+Decorator in a python is a function that you can use to modify for extend the function behaviour without changing it's code.
+First decorator mehtod is executed and later original method is run.
+
+Q) What is the super() function in python?
+super() is used to call the method from the parent class without using parent class Name. Often within the context of method over-riding.
+
+Q) What is method overloading and over-rding?
+
+Method overloading: More than one methods use same method name with different signatures.
+- Python doesn't support method overloading.
+- It is example of complile time polymorphism
+
+Method overriding:
+Overriding the method in parent class with method in the child class.
+- It is runtime time polymorphism.
+- It is implemented in inheritance.
+
+
+
+Q) What is difference between multi threading and multi processing
+In multi-processing system has more than two processors whereas multi-threading is a program that allows a single process to have multiple threads.
+- Multiprocessing increases the computing power whereas multithreading helps you create computing threads of a single process.
+
+Q) What does join() method do in Python?
+Inorder to execute the rest of the program after multi-process functions are executed. We need to executed join method.
+
+Q) Pool method in Multiprocessing.
+Pool class in the multiprocessing is betterway to deploy multiprocessing because it distribute the task to available processors in Fist In First Out shcedule. It maps the input to the processor and collects the output as a list.
+
+Q) How inter Thread communication happens in python?
+Event objects : Event objects is the simplest communication mechanism between the threads. One thread signals an event and other threads wait for it. 
+event = Threading.event()
+
+Condition Object: Condition objects allows one or more threads to wait until notified by another thread.
+condition = Threading.condition()
+condition.aquire()
+condition.release()
+condition.time()
+condtion.notify()
+
+Queues objects:
+
+Q) How to prevent memory leakage in python?
+- Use a memory profiller: Memory profilling tools can help identify memory leaks in the code. These tools can provides memory usage and shares insights which objects are using more memory.
+- Avoid circular references.
+- Release resources
+- Use generators or iterators.
+
+Q) How generators can be used to read the large amount of data memory efficiently?
+Generators simplifies reading the large data files using line by line. The yield keyword returns the value that you need and then interrupts the execution of the fucntion until next function calls the processes another line of the file.
+
+Q) What is the Class method?
+- Class method is bound to class rather than it's object . It doesn't require creation of class instance, much like static method.
+- Class method receives implicitly the class as first argument like  instance method receives the self as first argument.
+- Class method can access or modify the state of the class.
+- @classmethod decorator is used for class method.
+- Class method returns a calss method for that function.
+- Class method can be called by both it's class and object.
+
+
+Q) What is static method?
+- Static method can't access the state of the class.
+- @staticmethod decorator need to be used for this.
+- It is used to create utility functions.
+
+Q) What is factory method?
+Factory methods are those methods that returns a class objects for different use cases.
+
+Q) What is the difference between find and index methods in python?
+find returns -1 values if Item is not found, whereas index raises an exception.
+
+Q) What is the encapsulation in OOPS?
+Encapsulation is wrapping the data that is member functions and variables. Class is example of encapsulation.
+Using encapsulation hides the data.
+
+Q) What are the Protected Members in  Python?
+Proected members cannot be accessed outside of the calls, but can be accessed within the class or subclasses. Underscore is used to implement these.
+
+Q) Why join is used in threading?
+Inorder to stops the exection of the current program(main thread) until the thread is complete, we use join() method.
+
+Q) What is threadpool in python?
+Thread pool is collections of threads that are created in advance and can be reused to execute multiple tasks.
+
+
+Q) What is Monkey Patching?
+Monkey patching is the technique of dynamic modification of piece of code during runtime without affecting the source code.
+- It is useful to modify the code when the we don't have the access to the original source code to change.
+
+Q) What are the closures in Python?
+Python Closure is a nested function that allows to access the variables of outer function even after the outer function is closed(execution is completed).
+- Closures can be used to avoid global variables and providing data hiding.
+- Closures are often used to implement the data encapsulation and store the state between the fucntion calls.
+- Objects can be described as data with methods attached, whereas closures are functions with data attached.
+Closure characterstics:
+- It's a nested fucntion
+- Closure has access to the free variable that is in outer scope.
+- It will be returned from outer fucntion.
+- Closure can be called as function object, that is capable of remembering the values that are in enclosing scope even those are not present in memory
+
+Q) what is the difference between {} and dict()?
+creating dictionary using {} is faster than the dict() around 6 times.
+
+
+Q) How memory is managed in python?
+Python Memory management is handled by Private heap space.
+The heap is the region of memory where objects are stored and managed.
+Python Memory manager takes care of allocating memory to new objects and freeing up the memory for unused objects. Python memory management is automatic.
+Reference count mechanism is followed to clean up the unused objects. Garbage collector does the job. When the reference count for an object reaches zero, it will be cleaned up.
+
+
+Q) Does Python supports multi-threading? How it supports it?
+
+
+31) What is the use of with key word in python?
+with statement in python is used for resource management.
+It ensures closing the resources right after the processing of it. It replaces try/catch blocks.
+It is commonly used in file handling operations.
+with open('abc.txt','w') as file:
+	file.write('Hello world!')
+	
+Q) What is the difference between args and kwargs?
+Python supports handling variable number of function arguments, by using *args, **kwargs python can handle variable number of function arguments.
+It harnesses the power of flexible function paramnters, promote code users. 
+*args : gives the tuple of values
+func(1,2,3,4) => 
+*kwargs : gives dictionary of values
+func(a=1,b=2)
+
+
+Q) What is type hinting?
+Type hints indicate the type of variables, function parameters and return values.
+age : int = 20
+name : str ='Hello'
+def greet(name:str) -> str:
+
+Q) What is Duck typing in python?
+Duck typing is a python concept related to dynamic typing, where the type or class of an object is less important than the methods it defines.
+
+
+-----------------------------------
+FastAPI Interview Questions:
+-----------------------------------
+Q1) Why FastAPI is chosen over othe frameworks for web development?
+- FastAPI is faster because it uses starlette for web routing and Pydantic for data validation which allows high performance compared to other frameworks.
+- FastAPI generates the API documentation using OpenAPI, it makes easier to test and debug the APIs during the development.
+- It supports modern asynchronus features.
+
+Q2) What is the role of Pydantic in FastAPI?
+- Pydantic plays a crucial role in validation and settings management using python type annotations.
+- It ensures that incoming data matches expected types, reducing runtime errors.
+
+Q3) Can you explain how the Authentication and authorization in FastAPI?
+- FastAPI provides security module to implement authentication and authorization.
+- For Authentication OAuth2PasswordBearer is used which requires the URL that the client will retrive the token.
+- The get_current_user function uses Depends to inject dependencies, where it decodes the token and gets the user data. If invalid HTTPException is raised.
+
+Q4) How does FastAPI takes advantages of Python3.6 type declarations?
+- FastAPI leverages the pydantic models that use type hints to perform automatic request body JSON parsing, formdata handling, query parameter handling.
+
+Q5) What are the advatages of using FastAPI?
+- FastAPI is modern, fast web developing frameworking which uses python 3.6+.
+- It uses Pydantic for data validation purpose.
+- Starlette deals with web part, pydantic deals with data part.
+- FastAPI provides easy to use features like declaring request parameters and body, Automatic interactive API documentation, Dependency injection, OAuth2 integration etc.
+
+Draw backs:
+- It's relatively new, it has smaller community and plugins compared to Django and Flask. It's not suitable for complex applications like Django.
+
+Q6) How exception handling is done in FastAPI?
+FastAPI supports built-in exception handling,
+user HTTPExecption from fastapi.exceptions module. It provides the status code and details error message.
+
+
+Q7) How does FastAPI integrate with SQLAlchemy for database connection and ORM?
+FastAPI integrates SQLAlchemy with the help of pydantic models and dependency injection.
+- First the pydantic model is created for database table, it is used in route function to interact with the database.
+- Dependency injection is allowed to reuse dependencies that manages database sessions.
+
+Q8) How would you handle file Upload in FastAPI?
+FastAPI provides File, UploadFile classes to handling the file uploads
+from fastapi import File, UploadFile
+
+Q9) How Starlette used for web parts and Pydantic for data parts in FastAPI?
+- When a request is made starletter handles the HTTP Specifics such as path paramters, request/responses.
+- It also provides asynchronous capabilites.
+- Pydantic validates the incoming JSON data and ensure type correctness. If valid it serializes the data into python types that can be used in your application.
+- These two components work together to provde the core functionality of the FastAPI.
+
+
+Q10) How would you do rate limiting in FastAPI?
+Rate limiting in FastAPI is done using middleware such as SlowApi.
+This is ASGI middleware for ratelimiting based on Standard python library ratelimit.
+To use it install the slowApi and it's dependencies.
+
+Q11) How does FastAPI handles serialization and validation of data?
+- FastAPI uses pydantic for data validation and serialization. Pydantic provides models schemas for incoming and outgoing data to check the type correctness.
+- When a request is received, Pydantic validates the data using model's schema using python inbuilt methods.
+- If valid, the data is serialized into JSON format for responses. In reverse JSON format aslo deserializes into Python objects.
+
+Q12) Can you explain how you would set up unit teting for FastAPI application?
+- To set up the unit testing for FastAPI application you need to install pytest, request libraries.
+- Create a test file in project directory with name 'test_main.py', In this file import the pytest,requests, main application.
+- Instantiate the TestClient with your application as argument. This client will be used to stimulate the HTTP requests for your tests.
+- For each endpoint write a test case that sends the request using TestClient and checks the response. Pytest assert statment asserts the status_code, header and body.
+- Remembering isolating each test cases by mocking the external dependencies and resetting any changes made during the test. Pytest fixtures help manage setup and teardown tasks.
+
+
+
+----------------------------------
+Pandas Interview Questions		
+----------------------------------
+Q1) How do you read the huge amoutn of data from the excel sheets using pandas?
+chunksize parameter in read_excel() method wil help to read the large dataset chunks wise.
+Ex: df = pd.read_excel(file_path, sheet_name='Sheet1', chunksize=10000)
+
+Q2)How to prevent the code from reading malicious data from excel sheet in Python?
+1. Sanitize inputs: validate the file path, file names.
+2. Validate file extensions: It adds the layer of the validation.
+3. Limit the data read:
+4. Check macros:
+- Macros can be embedded excel files and malicous code. Pandas and other libraries doesn't execute the macros.
+wb = openpyxl.load_workbook(file_path, keep_vba=False)
+
+5. Logging mechanism.
+6. Use secure libraries like pandas, numpy
+
+Q3) 
+	
+
+
+
+
+
+
+
+
+
+
+----------------------------
+Docker Interview Questions:
+----------------------------
+
+1) What is Virtualization? How does it works?
+- Hypervisor software facilitates the virtualization. It sits on the top of an Operating System.
+- Hypervisor takes the physial resources(CPU, RAM, Storage) and divides them up, so that virtual environments can use them.
+- When VM needs additional resources, Hypervisor relays request to Physical system and caches the changes.
+- The main feature of Virtualization is that lets you run different operating systesm on the same hardware.
+
+2) What is containerization?
+- Instead of creating a Operating system, Containers uses Host OS.
+- Each container is execute package of software that runs on the top of Host OS.
+- A host can support many containers concurrently.
+
+3) What is Docker?
+ Docker is opensource containerization platform. It enables developers to package the applications into containers.
+ 
+4) What is docker life cycle?
+ Users create a dockerfile with set of command that defines a docker image like which base image to choose, what dependencies need to be installed for application?
+ - Docker images act as a set of instrutions to build a docker container. It can be compared as snapshot to create a VM.
+
+5) What are the different components Docker consists?
+Docker CLI - which helps to run the docker commands like docker build, run, push, pull
+
+6) What is the difference between docker ADD and COPY commands?
+Docker ADD is used to copy the file from URL unlike Docker COPY which can only copy files from host system to container.
+
+7) What is the difference between Docker CMD and Entrypoint?
+CLI arguments using the Docker run command will override the arguments specified using the CMD instrution.
+Whereas ENTRYPOINT instructions in the shell form will not override the additional arguments provided using CLI parameters or even through the CMD command.
+
+8) What is the networking types in Docker? what is the default network type?
+Default networking in Docker is Bridge.
+Networking types in Docker:
+	- Bridge
+	- Overlay
+	- Host
+	- MacVLAN
+
+In bridge networking, Between the host and container, Virtual Ethernet created, The communication between Container and host goes through Virtual Ethernete, Docker0. All the containers use Docker0 network.
+
+9) Can you explain how to isolate the networking between the containers?
+- In docker we can create our own secured networks. Instead of docker0 our container communicates with host through Virtual Ethernet and own network.
+Command: docker network create my_network.
+To run the container on the network : 
+docker run --name container --network network_name -d image1
+docker run --name webapp --network my_network -d nginix
+
+10) What is multi stage build in Docker?
+Multistage build allows you create container in multiple stages allowing you to copy the artifacts from one stage to another.
+The major advantage of this is to build light weight containers.
+
+11) What is distro less images in Docker?
+Distro less images only contains the application and it's runtime dependencies with minimal operating system libraries.
+They do not contain package managers, shells, programs that you would expect in standard Linux distribution.
+They are very small and light weight images.
+These are used to reduce the secuirty vulnerablities.
+
+12) What are the Real time challenges you face in Docker?
+
+- Docker is single daemon process. It is the single point of failures. If any reason the daemon goes down entire application goes down.
+PodMan eliminated this
+- Docker daemon runs as root user. It's a security threat. Any process that running as root user can have adverse affect. When it is compromised for security reasons. It can impact other applications and containers on the host.
+PodMan eliminates this issue.
+
+- Resource constraint: If you have too many containers on the host. You will get resource constrains. You experience slow performance.
+
+13) What setps would  you take to secure containers?
+- Use distroless or images with very less packages for multi stage build, So that they will be very less chance of CVE or Security issues.
+- Ensure the networking is configured properly to the containers, This is the one of the most common reasons for secuirty issues. If require configure custom bridge networks and assign to the isolated containers.
+
+- Use utilities like Sync to scan your images.
+
+
+--------------------------------
+Kubernetes Interview Questions:
+--------------------------------
+1. How Kubernetes and Docker are linked?
+- Docker builds containers and then they communicates via Kubernetes. Kubernetes supports Docker, CRI-O container runtimes.
+
+2. Why container orchestration is needed?
+- Container orchestration is needed to automate the containerized applications deployment, managing and scaling
+- It helps to increase scalability and efficiency and so that it improves the performance.
+
+3. Advantages of Kubernetes?
+- Automated scheduling
+- Automated roll back and roll out.
+- Horizontal scaling and load balancing.
+- Configuration managment
+- Service discovery & networking
+- Security & compliance.
+
+- Deployment configuration instructs the kubernetes cluster  to create and update the instances of application.
+
+Q) what is Kubernetes Node?
+Kubernetes node is a either physical or virtual machine that one or more pods can run on.
+It is worker machine that has the required services to run the pods like CPU, memory, storage etc.
+Each node comprises of the components:
+- Kube-proxy
+- Container runtime
+- Kubelet
+
+
+4. What is the cluster in Kubernetes?
+- Group of interconnected physical or virtual machines that are called as nodes that works together to efficiently and automatically to run containerized applications.
+
+- Clusters are designed to high available, resilient and scalable.
+
+5. What is heapster?
+Heapster is cluster wide aggregator of data that runs on each node. It is kubernets project that provides robust monitoring solution for the kubernetes cluster.
+- Heapster is replaced by Kubnernetes Metrics Server after 1.11 version. It collects and exposes the resource utilization data to nodes and pods in efficient way.
+
+6. What is Minikube?
+Minikube is lightweight Kubernetes implementation. It creates VM on local machine. 
+It creates light weight self-contained environment with all necessary components like API Server, etcd and kubelet etc.
+
+7) What is kubectl?
+Kubectl is commmand line tool through which you can pass the commands to the cluster.
+
+- Create, read and update the kubernetes resources (pods, services, deployments etc)
+- Interacts with Kubernetes API server to manage the resources.
+- Manage the kubernetes configurations and secrets.
+- View the logs and metrics of the application runs on the cluster.
+
+8) What is the node in kubernetes?
+- Node is the primary machine in the kubernetes cluster.
+- Nodes can run one or more containers and can be added or removed from the cluster dynamically.
+
+9) What are the main components in the Kubernetes architecture?
+- Master Node: Master node is the control plane which takes the global decisions within the cluster. It includes the components like API server, scheduler, cloud control manager, controller manager.
+
+- Worker Node: Worker node has four very light-weight components. Proxy, kubelet, Container runtime.
+
+10) Can you tell me about Kube-proxy?
+Kube-proxy can run on every node and perform TCP/UDP packet forwarding across the backend network service.
+- It helps to make communication between pods and services.
+- It helps reliable communication within the cluster.
+
+11) What does kube-scheduler does?
+Kube-scheduler distributes and manages the work load on the worker nodes.
+Kuber-scheduler also responsible to update the binding information of the selected node to pod and update the information with Kubernetes API server.
+
+12) Which node of the kubernetes keeps track of resource utitiliztion?
+Kubelet keeps track the resource utilization. It runs on the each worker node and keeps track of the state of the node including starting and stopping the pods.
+
+13) What is kubernetes controller manager?
+- Kubernetes controller managers are responsible to create namespaces. It always try to bring the status of the cluster to desired status.
+
+14)List of different types of controller in Kubernetes?
+- Node controller
+- Replication controller.
+- Service Account and token controller
+- Endpoints controller
+- Namespace controller.
+
+15) What do you know about ETCD?
+It is used to co-ordianate the distributed work and key-value pairs. It is open-source distributed key-value store.
+It holds the critical information that distributed system needs to keep running.
+
+16) List the different type of services in Kubernetes?
+- ClusterIP: 
+This is default service type, it exposes the service IP to the inside the cluster and the cluster can access.
+
+- Node port:
+This type of the service exposes the service on the static port on each node of the cluster.
+This makes the service accessible from outside of the cluster.
+
+-Load balancer:
+It provisions the external load balancer in the cloud infrastructure and directs the traffic to the kubernetes service.
+this allows exposing your service to internet.
+
+-External name:
+This maps the service with external DNS Name. This allows you to reference the external service by name.
+
+17) What is the ingress network?
+An Ingress network is the set of protocols that acts as entry point for the external network into the kubernetes cluster and manages access within the cluster.
+An ingress network whose source lies within the public network or external network and sent to the destined private network.
+
+- Ingress network manages the external access to the services in the cluster.
+
+18) What is init container?
+init container runs before the main application container in pod.
+The purpsoe of init container to perform intialization tasks or set up the procedures that are not available in the pod.
+It does the tasks like downloading the configuration files, setting up the network, intializes database schemas.
+
+19) what is the difference between the replication controller and replica-set?
+
+They are same only but differ only in using the selectors for reproducing the pods.
+Replication-controller:
+It allows us to create the multiple pods easily, but if the pod crashes it replaces with a new pod. It can delete or update multiple pods using single command.
+
+Replica set:
+Replica-set is same as the Replication controller except they have more options for selectors. Here the rolling update command doesn't work.
+
+20) What do you know about headless service?
+The headless service creates service grouping without ip address or forward traffic.  SO here the spec.ClusterIP is set to None, spec.type is set to clusterIP.
+
+21) Limit some security measures you take while using kubernetes.
+- Limit the access to ETCD.
+- Implement network segmentation.
+- Define source quota.
+- Provide limited access to nodes of kubernetes.
+
+22) What do you know about federated clusters?
+Federated clusters helps you to manage the multiple clusters at one place. It provides centralized view of the cluster and helps you to manage and scale applications across the cluster.
+
+23) How do you performs the maintainance of k8s node?
+When security update is available kubernetes adminstrator must apply the security path to prevent the vulnerablity on the node.
+To safely drain the k8s node run following commands.
+- kubectl cordon
+- kubectl drain -igrone daemon-set
+
+23) Tell the process name that runs on the kubernetes master node?
+The process that runs on the kubernetes master is kube-apiserver.The process is the access point to the REST commands that controls the cluster. The is the master node component which is user-accessible API and sole master node component which is acessible. It acts as a gateway to cluster life cycle orchestration.
+
+24) What is contained in node status?
+Node status contains Address, condtion, capacity, Info.
+
+25) Explain the pod in the kubernetes.
+
+Pods are the fundamental structures in the kubernetes that represents a single instance of running procss in the cluster.
+Pods can contains one or more containers which shares the same network namespace and can communicate with each other using locathost interface.
+pods provides logical unit of deployment in kubernetes, allowing easy scaling and managing of containerized applications.
+They can used to deploy the stateless services and stateful applications that require shared storage or co-oridnation between containers.
+
+Each pod runs inside kubernetes Node. 
+
+Each Kubernetes pod has unique IP which allows pods and services communicate each other.
+
+26) What does kube-scheduler do?
+Kube-schedule allows nodes to schedule freshly created pods. It determines which node is accurate placement for each pod in the scheduling queue accoridng to the resource and constraints.
+The scheduler selects an optimal node to scheduled pod or unscheduled pod for them to run.
+
+27) Explain the daemonSets.
+The daemons sets are the pods on the host that runs only one time on a host.
+DaemonSet enables you to run the kubernetes pod on the cluster that fulfill certain criteria or requirements.
+DaemonSets are used to deploy the background service, cluster storage, log collection, deploying node monitoring daemon on every node.
+
+28) List some intial namespaces that kubernetes starts.
+default:
+Kube-system
+kube-public: this namespace is readable to authenticated and non-authenticated clients alike.
+
+29) What is namespace in kubernetes?
+Namespaces are the way to organize the clusters into virtual sub-clusters - They can be helpful when different teams or projects shares the cluster.
+Any number of namespaces can be created in cluster, each logically seperated from each other with the ability to communicate with each other.
+Any resource that exits either in default namespace or the operator created namespace.
+
+30) What is the difference between Docker and Kubernetes?
+Docker is a containeraztion platform, Whereas Kubernetes is container orchestration environment that offers the capabilities like Auto-scaling, Auto-healing, Clustering and load balancing.
+
+31) What are the main components of the Kubernetes Architecture?
+Kubernets follows cluster architecture, inside cluser there will be master and worker nodes.
+Master node (control plane) consists :
+-API Server: Which receives the requests from users and process them.
+-Kube Scheduler: It takes the commands from API server and schedules the resources.
+-Control manager: It ensures to keep the state of cluster as desired.
+-Cloud control manager: It is a open source code, to integrate Kubernetes with cloud provider some code logic need to be written in it.
+-ETCD : It is a key-value pair datastore, which stores the information of the cluster.
+
+Worker Node (data plane) consists:
+- Kubelet : It's responsible to track the health of the pod, if the pod goes down it bring up it automatically with the help of control plane components.
+- Kuber proxy: It's responsible for the networksing between the containers within the node. It assigns IP addresses and manages the communications between the Pods.
+- Container runtime: it is the environment that helps to create and run the containers in the node. It need to be installed in each and every node.
+
+32) What is the difference between Docker container and Kubernetes Pod?
+Kubernetes pod is a declarative specification of docker container. pod can have one or more than one containers in it.
+
+33) What is the namespace?
+- Namespace is logical isolation within the cluster.
+- If Project A, Project B are using same cluster but Project A is restricted to access the deployments in the Project B,
+	for this namespace A, namepace B can be created to isolate them.
+- rbac is used to isolate the namespaces from eachother.
+
+34) What is the role of kube-proxy?
+- It configures the network rules on the each node in the cluster.
+- When the client sends the request to the service, it is intercepted by the kube-proxy on the node where it was received. 
+- Kube-proxy looks up for the destination endpoint for the service and routes accordingly.
+
+35) What are the different services in the kubernetes?
+There are three service types .
+- ClusterIP : Service can be accessed within the cluster.
+- Nodeport : Service can be accessed who has the access to the worker node.
+- Load balancing : Service can be accessible by Public IP.
+
+36) What is the difference between Nodeport service and Load balancer service?
+
+
+37) What is the role of the Kubelet?
+- Kubelet manages the containers that are scheduled to run on the node. It ensures that the containers are running and healthy, and that the resources they need are available.
+- Kubelet gets the information from the API server about the containers that they should be running on the node and starts and stops the containers as need to maintain the desired state.
+- It also monitors the containers that are running correctly, if required restarts them.
+
+38) What are the day to day activities on Kubernetes?
+ 
+
+39) What is replica set?
+replica set ensures that there are always the mentioned replicas of the pods are running and available.
+
+40) What are the stateful sets?
+StatefulSets in Kubernetes is workload API object used to manage stateful applications.
+StatefulSets are used for databases with unique persistent ID for each POD.
+
+41) What are the Daemon Sets?
+DaemonSets ensures that specified pods are running on specified nodes. DaemonSets ensures one pod is running on one node.
+DaemonSet uses:
+- Running a Backup job
+- Logging
+- Enforcing network policy
+- Docker registry
+- Log aggregation
+
+
+42) What are the Storage Classes in Kubernetes?
+
+43) What is Persistent Volumes and Persistent Volume Claims?
+
+44) How the database is deployed in Kubernetes?
+
+45) How the jobs are scheduled in Kubernestes?
+
+46) What is Headless service?
+For the service IP is not assigned, the pods are connected using hostname for the communication.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Django Interview Questions:
+--------------------------------------------
+1) What are the advantages of Django Framework?
+Django helps to develop fully fledged application
+- ORM
+- Authentication
+- Sessions
+- Templates
+- Admins
+- Forms
+- Caching
+
+- Django is secure and up-to date
+- Django has REST Framework for building it's own APIs
+- Django uses MVT Architecture.
+- It's scalable
+ 
+ 
+2) What are the signals in Django?
+Signals are the way to allow the decoupled applications communicate with each other.
+They found inside django.db.models.signals.
+Most commonly used signals : pre_save, post_save, pre_delete and post_delete
+They can be executed when certain events occur such as model istance is created or deleted.
+
+
+3) What is the use of Session framework?
+Sessions is the mechanism to keep the track of the state between the client and server.
+In Django the session data is stored in the site database by default(It is secure.)
+You can store the session data in Cache, Secure cookies, files etc.
+
+Q) How sessions are enabled in Django?
+Sessions are enabled automatically when the skeleton of the application is created.
+In Settings:
+INSTALLED_APPS = [
+.
+'django.contrib.sessions'
+.
+]
+
+
+
+4) What is context in Django?
+Django context is a fundamental mechanism for passing data from view to template, enabling dynamic generation of HTML content.
+We import context from django.template.Context
+
+5) What do you user Middleware for in Django?
+	- Content Gzipping
+	- Cross Site Request Forgery
+	- Session Management
+	- User Authentication.
+	
+6) How can you see the raw SQL queries in Django?
+Django provides you two way to run the raw SQL queries.
+- Use Manager.raw() to perform raw queries.
+- You can avoid the model layer entirely and execute the custom SQL directly.
+Persons.objects.all() = Persons.objects.all(SELECT * FROM myapp_persons)
+
+7) List several caching strategies supported by django.
+	- Database caching
+	- In memory caching
+	- File system caching
+	- Memcached
+	
+8) What is QuerySet in Django context?
+ QuerySet is collection of data from database. It's list of objects.
+ 
+
+9) What do you use django.test.cleint class for?
+To do the unittesting in django application.
+
+
+10) What is Mixin?
+In Python, Mixin is a python class that is inherited by another class to perform specific functions.
+Classes that can be reused and scaled are mixins.
+- Mixins are small and focuses on enhancing the functionality of the existing class.
+- It's unique form of multiple inheritance. It's used for code reuse.
+
+11) How to run the test cases in Python Django?
+import TestCase base class from django.test and write the test cases for it.
+run python manage.py test
+
+
+11) How do you secure Django application?
+- Using HTTPS to encrypt the data securely.
+- Use Authentication, Autherization to validate the access.
+- Validating and sanitizing user input data to prvenet injection attacks.
+- Disabling the DEBUG mode in the prodution to prevent the attacks.
+- Updating the django dependencies regulary to fix securities vulnerabilities.
+
+
+
+8) How do you do the debugging in Django?
+- Enable debug mode to True, Set DEBUG = True in setting file.
+- We can use interactive console to debug the code. 
+
+9) How to create User in Django?
+from django.contrib.auth.models import User
+user = User.objects.create_user('myusername','myemail@crazymail.com','mypwd')
+
+10) How Django Cache works?
+Cache can be saved in Database, Memory, files etc. It can be set in Settings.py file.
+CACHES = {
+   'default': {
+      'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+      'LOCATION': 'my_table_name',
+   }
+}
+Filbase:
+django.core.cache.backends.filebased.FileBasedCache
+In Memory:
+django.core.cache.backends.memcached.MemcachedCache
+Location: 127.0.0.1:port or unix:/tmp/memcached.sock
+
+
+
+
+
+
+
+ 
+
+
+
+Cloud Interview Questions:
+--------------------------
+Azure Cloud Questions:
+--------------------------
+1) 
+
+
+
+
+AWS Could Questions:
+--------------------------
+1) What is CloudWatch?
+Depends on multiple metrics, it triggers the alarms.
+Helps in monitoring the AWS services like, EC2, S3, SQS, Load balancer, SNS etc.
+
+2) What is the difference between spot on instances, On-demand instances and Reserved Instances?
+Spot on instances can be used on reduce price.
+On- demand instances you must pay for the computing resources without long term obligations.
+Reserved instances, Instances can be reserved for future
+
+3) How many S3 buckets can be created by default?
+Upto 100 s3 buckets can be created by default.
+
+4) What are the some security practises that are followed for EC2?
+- Use IAM to access the instance
+- Only opening up the permissions that are required.
+- Disabling the password based logins for the instances.
+
+5) What is AMI?
+Amazon Machine Image, It provides the information required to launch the new instance.
+Multiple instances also can be launched using AMI.
+
+
+6) What are the limitations of AWS Lambda?
+- The default deployment size is 50 MB.
+- The ephemeral disk space is limited to 512 MB
+- The execution time is longer when the memory allocation is slower.
+- The memory ranges from 128 to 10240 MB(10 GB).
+- Maximum execution time for function is 15 mins.
+
+
+
+
+
+
+Database Interview Questions:
+-------------------------------
+
+MongoDB Interview Questions:
+------------------------------
+1) What are the advantanges of MongoDB?
+- It supports field, range-based, string pattern matching type queires.
+- It supports primary and secondary index on any field.
+- It uses Java Script Objects in place of procedures.
+- It uses dynamic database schema.
+- It is easy to scale up or down.
+- Inbuilt support for data partitioning(sharding).
+
+2) How scale-out occurs in MongoDB?
+ It is easier to split the data across the multiple servers. Balancing and loading the data across a cluster is done by MongoDB.
+- The mongos acts as query router provides interface between client applications and sharded cluster.
+- Config servers stores the metadata and configurations information for the cluster. MongoDB uses the config servers to manage the distributed locks.
+
+3) CRUD Operations in MongoDB.
+db.collection.find({})
+db.colelction.insertOne/Many()
+db.colelction.updateOne/Many({'_id':'xyz'},{'$set':{'name':'Krishna'}})
+db.colelction.deleteOne/Many()
+
+4) What is indexing in MongoDB?
+It stores the part of the dataset that can be traversed through easily.
+MongoDB indexes works almost identical as Relational Database Indexes.
+
+5) What are the Geospatial indexing in MongoDB?
+It has two types of geospatial indexing: 2dshpere, 2d 
+
+
+6) Explain the process of sharding?
+Sharding is the process of splitting the data across the machines. It puts the subset of the data on the each machine.
+
+7) What is MongoDB Charts?
+MongoDB Charts are new tool to represent the data visualization of the data stored in MongoDB.
+
+8) What is the agregation framework in MongoDB?
+It is set of analytic tools that allows you to the analytics on documents of one or more collections.
+
+9) What is the replication set in MongoDB?
+Replication of the data can be created by replica set. A replica set is group of one primary, the server takes the writes and multiple secondary, that takes the copy of the primary server's data. 
+
+10) What are the some utilities for back up and restores in MongoDB?
+mongoimport
+mongoexport
+mongobackup
+mongorestore
+
+11) Explain the structure of ObjectID in MongoDB?
+ObjectID is 12 byte BSON Type.
+
+- 4bytes value represents the seconds
+- 3 bytes mahcine identifier
+- 2 bytes process id
+- 3 byte counter
+
+12) Why MongoDB has better performance than the SQL server?
+- Data storage: MongoDB stores the data in BSON format. where as SQL stores the data as 8Kb pages. Storing the data as BSON makes MongoDB faster than SQL server.
+- Replication and sharding : MongoDB supports replication and sharding where SQL server doesn't do it.
+- Caching : MongoDB caching is more effective than the SQL server caching.
+
+
+
+
+SQL Database Quetions:
+------------------------
+1) What is 1 Normal Form (1NF)?
+- A realtion will be 1NF if it contains atomic value.
+- It states an attribute of a table cannot hold multiple values.
+
+2) What is 2NF?
+- It objeys 1NF
+- All the non-key attributes are fully functional dependent on the primary key.
+
+3) What is 3NF?
+- It obeys 2NF.
+- 3NF is used to reduce the data duplication. It is also used to achieve data integrity.
+
+4) What are the joins in SQL?
+- Inner Join
+- Left Join
+- Right Join
+- Outer Join
+
+5) What is Inner Join in SQL?
+Retrieve the records matching in the both the tables that are involved in the Join.
+
+SELECT *
+FROM Table_A
+JOIN Table_B;
+
+6) What is Left Join/ Left Outer Join?
+Retrives the all the records from the left and the matched records from the right table.
+
+SELECT *
+FROM Table_A AS A
+LEFT JOIN Table_B AS B
+ON A.Col = B.Col
+
+7) What is index in SQL?
+It is the datastructure that provides the quick look up for data search in a column or set of columns of table.
+
+8) What are the Unique and Non-Unique index?
+Unique indexes are indexes that help maintain data integrity by ensuring that no two rows of data in a table have identical key values. Once the unique index is created for the table, Uniqueness is enforced whenever the new data is added or updated in the index.
+
+9) What is clustered index of Non-Clustered index?
+Clustered index are whose order of the rows in the database corresponds to the order of the rows in index.
+Only one clustered index exists in the given table.
+
+Clustered index : Physically orders the data in the table. There is only one way to sort the rows in table or view.
+Non-Clustered index: Does not affect physical order of the data. It provides the quick lookup for specific values.
+
+10) Write a Query to get the nth highest salary of the employee from the table.
+SELECT MIN(sal) FROM Employee WHERE sal IN 
+(
+	SELECT DISTINCT sal
+	FROM Employee 
+	ORDER BY sal DESC
+	LIMIT n # Where n is the nubmer.
+);
+
+(or)
+SELECT DISTINCT sal from Employee
+ORDER BY sal DESC 
+LIMIT 3,1
+
+11) 
+
+
+Microservices Interview Questions:
+-----------------------------------
+1) What are Microservices?
+Microservices are Architectural style that structures an application as collection of small, loosely coupled and independently deployable services.
+
+2) What are the advantages of Microservices Architecture?
+- Independent Deployements:  
+Each service can be deployed independently instead of deploying the entire application. This reduces the time and risk.
+- Fault Isolation: 
+Microservices enhances the fault toleration, a failure in one component doesn't affect the other components so Microservices contributes significantly for stability and resilience of the application.
+- Enhanced stability: 
+It offers superior scalability, It scales up the component which has high demand only. It is cost effective.
+
+3) What are the benefits Design patterns in Microservices?
+- Scalability:
+Replicated service instance and sharded services pattern helps to achieve the scalability.
+- Reducing complexity:
+Breaking down the application into smaller parts would make it complex. but with right design patterns like aggregator or API gateway, you can simplify service management and improve the communication between the services.
+
+- Distributed Data Management:
+Each microservice has it's own database for it's loosely coupling and indepence. However managing the data consistency and transactions across the services will be challenging.
+Design patterns like saga and event sourcing can help manage distributed data effectively.
+
+- Enhancing communication:
+Inter-service communication is usually done via APIs, but it can be complicated as the number of services increased.
+Design patterns like client-side load balancer and circut breaker can help streamlining the communication and ensure that the services can interact effectively.
+
+4) What is the API Gateway Pattern in Microservices?
+- API Gateway server acts a as single entry point to the client requests. It routes the requests to appropriate microservice and subsequently aggregates the response.
+- It can be bottleneck if not designed properly. It can be single point of failure if not high available.
+
+5) What is Database per Service Pattern?
+- In this pattern each microservice has it's own database, It can use any db that suits the requirement. It provides the loose coupling and cohesive.
+- It provides the independent scaling and evolution of each microservice.
+- There would be a challenging like data inconsistency.
+
+6) What is the Circut Breaker Pattern?
+- In Microservices services rely on each other. Failure of once services cause cascading failure on other services.
+- When a failure is detected, circuit breaker trips the connection to the service and stop the calls to it. And then it makes calls to the service periodically and if it works it will close the circuit back.
+- It prevents the network timeouts and provides the resilience to the application.
+
+7) What is Event-Driven pattern?
+- In Event-Driven pattern, services publishes the events when their state changes. Other services subscribes to these events and update their states accordingly.
+- It helps to maintain the data consistency across the services.
+
+8) What is Saga Pattern?
+- In this pattern if the local transaction in a service fails then the saga executes the compensating transactions to undo the impact of the preceding transactions.
+- Saga patterns handles the distributed transactions effectively.
+
+
+REST Architecture questions:
+----------------------------
+1) What are the constraints REST recommends
+- Uniform interface
+- Statelessness
+- Client-Server
+- Cacheability
+- Layered system
+- Code on demand.
+
+2) 
+
+
+
+Linux Interview Questions:
+----------------------------
+1) Why linux is secured than Other Operatings systems?
+- The root level access is assigned to main users and which cannot be compromised at anycase
+- It is opensource but secure.
+- Memory management : User space and kernel space is seperated so that users who are using the physical space can not access the virtual space. And it can prevent malware or virus risks.
+-
+
+2) Define the basic components of the Linux.
+Kernel - It is the core component of the Linux which works as bridge between Hardware and software.
+Shell - Shell is the interface between kernal and user.
+GUI
+Application programs
+System utilites - It is the software functions through which users manages the system.
+
+3) Linux commands
+ps -f : lists the processes with full format
+top :
+htop :
+df : disc free space
+du : disc usage
+pgrep <process_1> # Shows the process ID based on the process name
+ps -e | grep -i <process_1>
+
+
+Angular Interview Questions:
+------------------------------
+1) What is Angular?
+- It is typescript based Front end web application development framework.
+- It's primary function is to create Single Page Applications (SPA).
+
+2) How does Anglular Application works?
+- angular.json consists the confiugrations of the application.
+- While building the applications it looks for the entrypoint of the application.
+
+3) What are the advntages of the Angular over other frameworks?
+Features that are proivded out of the box:
+- It provides number of built-in features like routing, state management, rxjs library and http services. No need to look for the features seperately.
+- Declarative UI: It uses HTML to render the data in UI. It's much easier than JavaScript.
+- Long-term google support: Google announces long term support to Angular.
+
+4) What are differences between AngularJS and Angular?
+Architecture:
+- AngularJS uses MVC architecture Model: Contains business logic, Controllers: Processes the info, View: Presnets the info in th model.
+- Angular: It replaces controllers with components. Components are nothing but directives with pre-defined template.
+
+Language:
+- AngularJS uses JavaScript. It is dynamically typed language.
+- Angular uses TypeScript which is superset of JavaScript. It is statically typed. It allows to create larger applications with better performance.
+
+Mobile Support:
+- AngularJS doesn't support mobile application, Angular supports it.
+
+- It's easier to create larger applications with Angular whereas with AngularJS it's tedious task.
+
+7) What are the Single Page Applications (SPA)?
+- Single Page Applications are web based applications that needed to be loaded once only.
+- It doesn't reload the page the display the new changes of the HTML page rather it generates it dynamically.
+
+8) What is template in Angular?
+Template is a HTML that instructs Angular how to display the component.
+Angular API evaluates the HTML template, create it and reders it.
+
+9) What is directive in Angular?
+- directive is a class which can be declared using @Directive decorator.
+- Every directive has it's own behaviour and it can be imported into variour components.
+- When multiple components need to have similar functionality, then we can create a directive and import it into all the compoents.
+
+10) What are the types of directives?
+- Component directives
+- Structural directives
+- Attribute directives
+
+11) What is component in Angular?
+- It is building block, which control the part of the UI of any application.
+- It is defined using @Component decorator.
+- It consists three parts:
+	- template: loads the view for the component
+	- stylesheet: defines the look for the component
+	- class: contains business logic for component
+To create component : ng g c test
+
+12) What is module in Angular?
+- It is the group of components, directives, services and pipes. It is defined using @NgModule decorator.
+- By default modules are two types:
+	- Root module
+	- Feature module
+
+To create feature module: ng g m test-module
+
+13) What is service in Angular?
+- Services are objects which gets instantiated once in the life time of the application. It shares the data, functions across the components.
+- It is defined using @Injectable. function defines using service can be invoked from any directive or component.
+
+To create service: ng g s test-service
+
+
+
+
+
+
+
+Behavioural Questions:
+------------------------------
+Tell us about a time when you overcame a rather difficult challenge pertaining to a past project.
+Tell us about a time when you had to halt a project halfway through as it wasn’t headed in the right direction.
+Tell us about a time when you had to make sacrifices in your personal life to complete an arduous project.
+Tell us about an instance when you had to make a tough decision pertaining to a project when you were under pressure.
+Tell us about a time when you had to take a risk in a project.
+Tell us about a time when you were asked to compromise moral values for the sake of a project.
+Tell us about a difficult relationship you had with a superior. How did you overcome it and build trust?
+Tell us about a time when you had a conflict at your workplace with a coworker.
+Tell us about a time when you had to deviate from the norm to complete a project.
+Tell us about a time when you had to acquire a new skill, dislodging you from your zone of comfort.
+Where do you see yourself in five years?
+How do think you can contribute to the company once you join?
+How do you handle criticism and difficult feedback at work? or How would you tackle an overly-opinionated coworker?
+Was there a time when you completed a task even when it was not expertise?
+What do you think is the biggest challenge in maintaining a work-life balance?
+Tell me about time when you had to take a quick decision that was going to have a significant decision on the business.
+Tell me about a time when you had to say no to the customer or client.
+Tell me a time when you were able to influence the change in the organization by only asking the questions.
+Tell me a time when you had to work with the incomplete data or missing information.
+Tell me a time where you had no choice but working with limited resources.
+Why Amazon?
+- Amazon has been brilliant track record of success. it is innovative and cutting edge of the product development.
+- Amazon always focuses on providing the exceptional customer service. I have first hand experience on using some of their products and services.
+- Amazon encourages employeers to invent and creae. being a creative person yourself, you find thsi appealing.
+
+
+Amazon Interview Questions:
+----------------------------------
+- Write code to find out K closest points from the origin.
+- LRU Cache problem
+- Number of islands.
+- 
+
+
+
+Managerials Round Questions:
+-------------------------------------
+1) What is your role in a team?
+2) If you make a mistake how do you fix it?
+3) What are the some workplace success that makes you proud?
+
+4) How do you resolve workplace conflicts?
+I believe it is essential to resolve all conflicts with coworkers as soon as possible without involving the upper management or other individuals. Conflicts become harder to resolve if they persist for long periods. However, most conflicts occur because of miscommunication, so I schedule a meeting with the relevant individuals and allow everyone to express their views. This allows us to resolve the conflict effectively.
+
+5) If your team resists your idea what would you do?
+Implementing new ideas can sometimes be challenging, especially when it causes significant changes to the team's work process. To avoid challenges and reduce risks, I provide all the evidence available to support my belief that the idea would be beneficial. If my team continues to resist the idea, I typically ask them for any alternative ideas they can offer. Otherwise, I try to gather more resources to gain their support.
+
+6) What motivates you at work?
+Learning new things and solving new challenges motivates me at work. Through the career so far my work and roles and responsibilities were challenging and demanded me to learn new technologies and added up additional responsibilites. I have taken every opportunity as challenging and started learning and accomplishing them.
+
+7) Why are you seeking employment in our company?
+
+
+8) What are your longterm career goals?
+I have significant experience with software development, but I would now like to take on managerial responsibilities. I want to become a leader with several teams working on different projects simultaneously. Considering the number of projects your organisation runs, I believe I can work towards that aspiration.
+
+9) What is your Ideal work environment?
+
+
+10) How do you motivate and inspire your team to achieve their goals?
+
+11) What is your greatest strength?
+Consistency
+
+12) Why this company?
+- Research about the company, go the company's portal about the company.
+- Determine some things that are in common with IBM.
+- Cosnider your long term career plane
+- Be passionate
+- Be authentic
+- Share a story
+
+13) 
+
+
+

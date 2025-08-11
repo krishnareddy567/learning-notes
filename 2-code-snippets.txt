@@ -1,0 +1,186 @@
+Coding snippters for challenges:
+-------------------------------------
+#lambda expression
+calc = lambda num: "Even number" if num%2 == 0 else "Odd number"
+
+# If conditions in list comprehensions
+Only if condition
+x = [i  for i in range(10) if i%2==0]
+If and else condition:
+x = [i if i%2==0 else 0 for i in range(10)]
+
+# to split the input from the coding challenge
+list(map(int, input().split()))
+
+#filters in python
+filter(func, list)
+result = list(filter(lambda x: (x%13 == 0), my_list))
+
+# to check the reverse of the strings in a list
+list(filter(lambda x: (x == "".join(reversed(x))), my_list))
+
+
+#To know the frequency of the in a list.
+from collections import Counter
+res = dict(Counter(list2))
+
+# To sort the array in python
+a.sort() # sort the array a.
+sorted(iterable, key, reverse=False/True)
+	False = Ascends, True = Descends
+a = sorted(a)
+
+# Replace a letter in string/list
+a = a.replace('x','y')
+
+Dictionary Operations:
+-------------------------
+d1 = dict.fromkeys(keys, val) #d1 = dict.fromkeys([1,2,3], 0)
+d1.get(key,val) # Value is the optional if key doesn't exists it throws the val
+d1.pop(x,val) # Pop removes specified item from the dictinoary, default value :val
+d1.popitem() # removes last inserted item from the dictinoary
+d1.setdefault(key, val) # It returns the keys value, If it doesn't exists it adds the key,val to dictionary
+d1.update(d2) # To merge two dictionaries
+
+
+
+List Operations:
+-----------------
+a.pop() -> returns the last element of the list and removes it.
+a.pop(2) -> Item at index 2 is removed and returned.
+del a[1]
+del a[2:5]
+a.remove(val)
+a.insert(index, val)
+a.count(val) -> returns the count of the elements in the list.
+a.index(val) -> returns the index of the value in the list.
+a.index(val,i1,i2) -> returns the index of the value between i1 and i2 indices.
+max(a)
+min(a)
+sum(a)
+a.reverse() # reverses the same list
+new = list(reversed(a))
+a.sort()
+# Slicing
+a[start:end:step]
+# Reverse of the list
+new = a[::-1]
+a1 = a[:] -> gives the whole list
+#List comprehension
+a = [x for x in range(11) if x%2==0]
+a = [x if x !='a' else '' for x in a]
+a = [y for i in x for y in i] # flattens the list
+# To get the combinations of the list items
+from itertools import combinations
+arr = [pair for pair in combinations(arr,k)]
+
+
+Deep and shallow copies in python lies how the nested objects are copied during the copying.
+Shallow copy: Creates new outer list, references the same inner lists -> It modifies the original list
+Deep copy: Creates new outer list, copies all the inner objects. -> Doesn't modify the orignal list
+
+
+
+
+
+String Opeartions:
+--------------------
+x.startswith('a')
+x.endswith('b')
+x.upper()
+x.lower()
+x.find(y) # Sends the index of the first occurance, If not found sends -1
+x.isalnum() # sends True if all the vlaues are alphanumeric
+x.isalpha() # sends True if all the values are alphabets
+x.isdigit() # sends True if all the values are digits in the string
+x.islower() # Returns True if all the elements are lower
+x.isupper() # Returns True if all the elements are upper
+x.isnumeric() # If the string consists number in it.
+x.rfind() # Searches last index of the occurance
+x.split(delimeter, n) # split at most n times, where total number of elements in output list is n+1
+x.rsplit() # splits at the end of the string
+	x.rsplit('', maxsplit=n) # maxsplit is the how many splits are needed from the right.
+x.splitlines() # splits the string at the line breaks
+x.swapcase() # Swaps the lower to upper case
+x.partition() # It splits the string into 3 parts "a@b@c@d".partition('@') -> ['a','@','b@c@d']
+
+
+
+
+Dictionary operations:
+-----------------------
+# Dictionary comprehension
+d1 = {x:x*3 for x in lis}
+d3 = dict(zip(l1,l2))
+
+# Inverting the keys and values in dictionary
+dict = {v:k for (k,v) in d1.items()}
+
+
+dict = {'Eusebio': 120, 'Cruyff': 104, 'Pele': 150, 'Ronaldo': 132, 'Messi': 125}
+#Sorting based on value
+sortedDict = sorted(dict.items(), key= lambda x:x[1])
+#Sorting based on key
+sortedDict = sorted(dict.items(), key= lambda x:x[0])
+print(sortedDict)
+
+
+#To find ASCII Value in Python
+ord('x')
+A-Z : 65-90, a-z: 97-122, 0-9: 48-57
+# To find out the equivalent char of ASCII Value
+chr(val)
+
+
+#Python code read the data from json file.
+file = open('file_name.json')
+data=json.load(file)
+print(data)
+
+#Python code to write the data into json file
+file = open(file_name, 'w')
+json.dump(dict1,file,indent=4)
+
+
+
+Modes:
+rb : reading in binary mode. This should be used while reading non-text data like images or binary data.
+r+ : reading and writing
+w+ : reading and writing
+a+ : reading, writing and appending.
+
+
+# To read the data.json file and storing it in object
+
+lis = [True,False,False]
+any(lis) # True when any element of the list is True
+any(x %2 == 0 for x in range(10)) #any function with condition.
+all(lis) # True if all the elements of the list is True
+all(x %2 == 0 for x in range(10)) #any function with condition.
+
+
+#Multiprocessing, Threading
+--------------------------------------------
+multiprocessing.Process(target= sleepy_fun)
+threading.Thread(target=sleepy_fun, args=(4,))
+threading.activeCount() # to get the active threads count
+threading.enumerate() # currently active thread objects
+
+#Threading code snippets?
+#To create a thread in python
+import thread
+t1 = threading.Thread(target=print_square, args=(10,), name='t1')
+# To get the name of the current thread
+threading.current_thread().name
+# To get the process ID
+os.getpid()
+
+#Thread pool
+import concurrent.features
+def worker():
+	print('Worker thread running')
+
+pool = concurrent.features.ThreadPoolExecutor(max_workers=2)
+pool.submit(worker)
+pool.submit(worker)
+pool.shutdown(wait=True)

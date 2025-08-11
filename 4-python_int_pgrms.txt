@@ -1,0 +1,285 @@
+Programs asked in Intervew
+-----------------------------------
+Q1)
+
+arr = [2, 3, 8, 9, 10, 11]
+val = 13
+
+Print the pairs which provides the sum of val.
+
+
+Q2) Asked in HP Interview
+list1 = {'songA': 15, 'songB':20, 'songC':35, 'songD':10, 'songE':5}
+Print the maximum number of songs that user can listen within 60 mins.
+OP = ['songA', 'songB', 'songC', 'songE']
+
+
+
+
+Program1:
+----------------------
+Reversing the list without inbuilt functions
+inp = [3,5,6,1,2,4]
+
+Program2:
+----------------------
+Can you get the 2nd max of the list of elements?
+inp
+[3,5,6,1,2,4]
+
+[3,5,6,1,2,4,3,2,2,1,9,7]
+Program2:
+----------------------
+Can you get the unique elements from the list?
+
+
+
+Program3:
+--------------
+Can you make the nested list into 1D list
+inp = [[1,2,3],[4,5,6],[7,8,9]]
+op = [1,2,3,4,5,6,7,8,9]
+
+return [y for x in l for y in x]
+
+Program4:
+---------------
+Can you make the 
+
+
+
+-------------------------------------
+Selection Sorting:
+-------------------------------------
+
+for i in range(len(arr)):
+	min = i
+	for j in range(i, len(arr)):
+		if arr[min] > arr[j]:
+			min = j
+	arr[i], arr[min] = arr[min], arr[i]
+	
+------------------------------------------
+Bubble sorting
+-----------------------------------------
+
+for i in range(n-1,0,-1):
+    for j in range(0,i):
+		if arr[j] > arr[j+1]:
+			arr[j], arr[j+1] = arr[j+1], arr[j]
+print(arr)
+
+------------------------------
+Insertion Sorting
+------------------------------
+for i in range(1,n):
+	key = arr[i]
+	j = i-1
+	while j>=0 and key < arr[j]:
+		arr[j+1] = arr[j]
+		j -= 1
+	arr[j+1] = key
+
+print(arr)
+------------------
+GCD
+------------------
+
+def gcd(a,b):
+	if b == 0:
+		return a
+	gcd(b,a%b)
+
+gcd(15,12)
+
+---------------------
+Prime Number:
+--------------------
+
+x = 13
+def prime(x):
+	for i in range(2,x):
+		if x%i ==0:
+			return False
+	return True
+
+Prime factorization:
+----------------------
+for i in range(2,n+1):
+	if prime(i):
+		x = i
+		while(n%x) == 0:
+			print(i)
+			x = x*i
+			
+			
+Second largest in the list:
+---------------------------
+def getSecMax(l):
+	if len(l) <= 1:
+		return None
+	lar = l[0]
+	slar = None
+	for x in l[1:]:
+		if x>lar:
+			slar = lar
+			lar = x
+		elif x!= lar:
+			if slar == None or slar < x:
+				slar = x
+	return slar
+	
+Fibonacci series:
+-----------------------
+
+def fib(n):
+	if n==0:
+		return 0
+	if n==1:
+		return 1
+	return fib(n-1) + fib(n-2)
+	
+	
+Binary Search:
+-------------------
+def binSearch(l,x):
+	low = 0
+	high = len(l)-1
+	while low<=high:
+		mid = (low+high)//2
+		if l[mid] == x:
+			return mid
+		elif l[mid]<x:
+			low = mid+1
+		else:
+			high = mid - 1
+	return -1
+-----------------------
+recursion
+def binSearch(l,x):
+	if low> high:
+		return -1
+	mid = (low+high)//2
+	if l[mid] == x:
+		return mid
+	elif l[mid] <x:
+		return binSearch(l,mid+1, high)
+	else:
+		return binSearch(l,low, mid-1)
+		
+Multiprocessing
+-----------------------
+def sleepy_man():
+	print("Starting to sleep")
+	time.sleep(1)
+	print("Done sleep")
+	
+
+Reading/Writing a file in python:
+------------------------------------
+modes =  r, r+, a+
+f = open('demo.txt','r')
+data = f.readlines()
+f.close()
+
+Write a decorator method in python:
+-----------------------------------
+
+
+
+
+Sum of pairs
+----------------------------
+lst = [1,5,3,7,9]
+K = 12
+pairs = []
+lst.sort()
+
+l = 0
+r = len(lst) - 1
+while l < r:
+    if lst[l] + lst[r] == K:
+        pairs.append((lst[l],lst[r]))
+        l += 1
+        r -= 1
+    elif lst[l] + lst[r] < K:
+        l += 1
+    else:
+        r -= 1
+print(pairs)
+
+
+Sum of Triplets:
+----------------------------
+def findTriplet(A, arr_size, val):
+    A.sort()
+    for i in range(arr_size-2):
+        l = i+1
+        r = arr_size - 1 
+        while(l<r):
+            if A[i] + A[l] + A[r] == val:
+                print(A[i], A[l], A[r])
+                l += 1
+                r -= 1
+            elif A[i] + A[l] + A[r] < val:
+                l += 1
+            else:
+                r -= 1
+
+A = [1,4,45,6,10,8,11]
+val = 22
+arr_size = len(A)
+
+findTriplet(A, arr_size, val)
+
+
+# Print a matrix in spiral pattern
+-------------------------------------
+m,n = 4,4
+arr = [[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]
+# 1 2 3 4
+# 5 6 7 8
+# 9 10 11 12
+# 13 14 15 16
+
+start_row = 0
+end_row = m-1
+start_col = 0
+end_col = n-1
+
+while start_row <= end_row and start_col <= end_col:
+    for i in range(start_col,end_col+1):
+        print(arr[start_row][i], end='-')
+    start_row += 1
+    
+    for i in range(start_row,end_row + 1):
+        print(arr[i][end_col], end='-')
+    end_col -= 1
+    
+    if start_row <= end_row:
+        for i in range(end_col, start_col -1, -1):
+            print(arr[end_row][i], end='-')
+        end_row -= 1
+            
+    if start_col <= end_col:
+        for i in range(end_row, start_row-1, -1):
+            print(arr[i][start_col], end='-')
+        start_col += 1
+
+
+
+# Balanced Parantheses:
+--------------------------------------
+def balanced_parantheses(inp):
+    open_braces = ['(','[','{']
+    closed_braces = {')':'(','}':'{',']':'['}
+    stack = []
+    for x in inp:
+        if x in open_braces:
+            stack.append(x)
+        elif x in closed_braces:
+            if not stack or stack.pop() != closed_braces[x]:
+                return False
+    return not stack
+
+print(balanced_parantheses('()[]{}['))
